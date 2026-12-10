@@ -9,7 +9,7 @@ import salonFront from "../assets/img/home-salon-front.webp";
 import spa from "../assets/img/home-spa.webp";
 import hojImg from "../assets/img/house-of-jajis.webp";
 // Tile photos (AI-generated in Canva, free to use) served from the site's Supabase storage.
-const TILE = (name) => `https://tbkvtcuqszgmahzswspe.supabase.co/storage/v1/object/public/site/${name}`;
+const TILE = (name) => `https://rbsuzvgvkprmfxagykhv.supabase.co/storage/v1/object/public/site/${name}`;
 const tileSalon = TILE("tile-salon.jpg");
 const tileCosmetics = TILE("tile-cosmetics.jpg");
 const tileAcademy = TILE("tile-academy.jpg");

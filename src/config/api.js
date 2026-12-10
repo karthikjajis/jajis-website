@@ -2,7 +2,7 @@ import axios from "axios";
 
 export const API_BASE_URL =
   import.meta.env.VITE_API_URL ||
-  "https://tbkvtcuqszgmahzswspe.supabase.co/functions/v1/api/";
+  "https://rbsuzvgvkprmfxagykhv.supabase.co/functions/v1/api/";
 
 export const API = axios.create({ baseURL: API_BASE_URL, timeout: 20000 });
 
