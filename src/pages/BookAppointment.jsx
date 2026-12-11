@@ -5,7 +5,7 @@ import { API } from "../config/api";
 import { btn, eyebrow } from "../components/ui";
 
 // Salon appointment booking, live from Zenoti (through our server).
-// Steps: salon -> service -> your details + date -> time -> booked.
+// Steps: salon -> service -> your details + date (mobile proven with a WhatsApp code) -> time -> booked.
 
 const inr = (v) => (v ? `₹${Number(v).toLocaleString("en-IN", { maximumFractionDigits: 0 })}` : "");
 const mins = (m) => (!m ? "" : m >= 60 ? `${Math.floor(m / 60)} hr${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`);
@@ -53,6 +53,9 @@ export default function BookAppointment() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState(null);
+  const [codeFor, setCodeFor] = useState(""); // the mobile number a WhatsApp code was sent to
+  const [code, setCode] = useState("");
+  const [resendIn, setResendIn] = useState(0);
 
   // salons
   useEffect(() => {
@@ -98,6 +101,26 @@ export default function BookAppointment() {
   }, [services, q]);
 
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const phoneDigits = form.phone.replace(/\D/g, "").replace(/^(91|0)(?=[6-9]\d{9}$)/, "");
+  const codeSent = Boolean(codeFor) && codeFor === phoneDigits;
+
+  useEffect(() => {
+    if (resendIn <= 0) return;
+    const t = setTimeout(() => setResendIn((n) => n - 1), 1000);
+    return () => clearTimeout(t);
+  }, [resendIn]);
+
+  // Sends the 6-digit WhatsApp code. Returns true when the number is already verified (no code needed).
+  async function sendCode() {
+    setError("");
+    setErrors({});
+    const r = await API.post("/booking/code/", { phone: phoneDigits, first_name: form.first_name }, { timeout: 30000 });
+    if (r.data?.verified) return true;
+    setCodeFor(phoneDigits);
+    setCode("");
+    setResendIn(45);
+    return false;
+  }
 
   async function findTimes(e) {
     e?.preventDefault();
@@ -105,13 +128,18 @@ export default function BookAppointment() {
     setError("");
     const errs = {};
     if (!form.first_name.trim()) errs.first_name = "Please enter your name.";
-    const digits = form.phone.replace(/\D/g, "").replace(/^(91|0)(?=[6-9]\d{9}$)/, "");
+    const digits = phoneDigits;
     if (!/^[6-9]\d{9}$/.test(digits)) errs.phone = "Please enter a valid 10-digit mobile number.";
     if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errs.email = "Please enter a valid email.";
+    if (codeSent && !/^\d{6}$/.test(code)) errs.code = "Please enter the 6-digit code from WhatsApp.";
     if (Object.keys(errs).length) return setErrors(errs);
     setBusy(true);
     try {
-      const r = await API.post("/booking/start/", { ...form, phone: digits, center_id: center.id, service_id: service.id }, { timeout: 45000 });
+      if (!codeSent) {
+        const verified = await sendCode();
+        if (!verified) return; // show the code box; the customer types the code and presses the button again
+      }
+      const r = await API.post("/booking/start/", { ...form, phone: digits, code, center_id: center.id, service_id: service.id }, { timeout: 45000 });
       setBooking(r.data);
       setSlot("");
       setStep(3);
@@ -311,9 +339,27 @@ export default function BookAppointment() {
                 <input className={input} type="date" value={form.date} min={todayIST()} max={addDays(todayIST(), 90)} onChange={set("date")} required />
               </Field>
             </div>
+            {codeSent && (
+              <div className="mt-8 border border-gray-200 p-5">
+                <p className="text-sm text-gray-700">
+                  We sent a 6-digit code on WhatsApp to <span className="font-medium">+91 {codeFor}</span>. It works for 10 minutes.
+                </p>
+                <Field label="WhatsApp code *" error={errors.code} cls={`${label} mt-4`}>
+                  <input className={`${input} tracking-[0.5em] text-lg max-w-[14rem]`} value={code}
+                    onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                    inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus placeholder="••••••" />
+                </Field>
+                <button type="button" disabled={busy || resendIn > 0}
+                  onClick={async () => { setBusy(true); try { await sendCode(); } catch (err) { setError(errText(err, "Could not send the code. Please try again.")); } finally { setBusy(false); } }}
+                  className="mt-3 text-sm underline underline-offset-4 disabled:no-underline disabled:text-gray-400">
+                  {resendIn > 0 ? `Send a new code in ${resendIn}s` : "Send a new code"}
+                </button>
+              </div>
+            )}
             <button type="submit" disabled={busy} className={`${btn.solid} mt-8 w-full sm:w-auto disabled:opacity-60`}>
-              {busy ? "Checking times…" : "See available times"}
+              {busy ? (codeSent ? "Checking times…" : "Sending code…") : codeSent ? "Verify and see times" : "Send WhatsApp code"}
             </button>
+            {!codeSent && <p className="mt-3 text-xs text-gray-500">We'll send a code on WhatsApp to confirm your mobile number.</p>}
           </form>
         )}
 
