@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { API } from "../config/api";
 import QCafeBooking from "../components/QCafeBooking";
+import MireHero from "../mire/MireHero";
+import DepthCarousel from "../components/scrolltide/DepthCarousel/DepthCarousel";
+import NoirMesh from "../components/scrolltide/NoirMesh";
 
-import heroLeft from "../assets/img/home-bridal.webp";
-import heroRight from "../assets/img/home-hero-makeup.webp";
 import salonFront from "../assets/img/home-salon-front.webp";
 import spa from "../assets/img/home-spa.webp";
 import hojImg from "../assets/img/house-of-jajis.webp";
@@ -121,6 +122,14 @@ function ProductSkeleton() {
 
 export default function Home() {
   const navigate = useNavigate();
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const on = () => setNarrow(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
   const [products, setProducts] = useState(null);
   const [addingId, setAddingId] = useState(null);
   const [toast, setToast] = useState("");
@@ -155,29 +164,8 @@ export default function Home() {
 
   return (
     <div className="bg-white text-black pt-24">
-      {/* ---------- Hero ---------- */}
-      <section className="relative grid md:grid-cols-2 h-[78vh] min-h-[520px] max-h-[820px] bg-black">
-        <img src={heroLeft} alt="Bride styled by Jaji's" fetchpriority="high" width="1200" height="800" className="w-full h-full object-cover" />
-        <img src={heroRight} alt="Makeup artist at work in a Jaji's salon" loading="lazy" width="1200" height="800" className="hidden md:block w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-black/35 flex flex-col items-center justify-end text-center text-white px-6 pb-16 md:pb-20 gap-6">
-          <h1 className="text-[2.1rem] sm:text-5xl lg:text-7xl">
-            Welcome to the
-            <br />
-            world of Jaji’s
-          </h1>
-          <p className="text-base md:text-lg tracking-wide max-w-xl">
-            Kollam’s family salon since 2002 — unisex salons, bridal studios, academy and our own skin &amp; hair care.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3">
-            <Link to="/salons" className={btnLight}>
-              Book here
-            </Link>
-            <Link to="/products" className={btnGhostLight}>
-              Shop now
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* ---------- 3D hero (Scrolltide MIRÉ) ---------- */}
+      <MireHero />
 
       {/* ---------- Bestsellers ---------- */}
       <section className="max-w-7xl mx-auto px-6 lg:px-12 py-20 md:py-24">
@@ -221,29 +209,36 @@ export default function Home() {
         </dl>
       </section>
 
-      {/* ---------- Explore our world ---------- */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-12 py-20 md:py-24">
-        <h2 className="text-2xl md:text-4xl text-center mb-12">Explore our world</h2>
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+      {/* ---------- Explore our world: 3D depth carousel ---------- */}
+      <section className="py-20 md:py-24 bg-black text-white" data-no-motion>
+        <h2 className="text-2xl md:text-4xl text-center mb-10 px-6">Explore our world</h2>
+        <DepthCarousel
+          items={worlds.map((w) => ({ src: w.img, alt: w.alt, title: w.title, to: w.to }))}
+          preset="night"
+          theme={{ background: "#000" }}
+          label="Explore our world"
+          radius={0}
+          autoplay={4}
+          onOpen={(it) => navigate(it.to)}
+          {...(narrow
+            ? { aspect: 0.95, centerWidth: 0.62, centerHeight: 0.62, sideWidth: 0.42, sideHeight: 0.5, offset: 0.5, step: 0.16, perspective: 0.8, edgeWidth: 0.18 }
+            : { aspect: 2.2, centerWidth: 0.3, centerHeight: 0.375, sideWidth: 0.2, sideHeight: 0.3 })}
+        />
+        <p className="mt-6 text-center text-[0.7rem] tracking-[0.2em] uppercase text-gray-400 px-6">Drag or tap a card · tap the front card to open</p>
+        <nav aria-label="Our businesses" className="mt-8 px-6 flex flex-wrap justify-center gap-x-6 gap-y-3">
           {worlds.map((w) => (
-            <Link key={w.to} to={w.to} className="relative block aspect-[4/5] overflow-hidden bg-black group">
-              <img
-                src={w.img}
-                alt={w.alt}
-                loading="lazy"
-                className="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-[1.03] transition duration-500"
-              />
-              <span className="absolute inset-x-0 bottom-0 p-4 md:p-6 bg-gradient-to-t from-black/75 to-transparent text-white text-center text-[0.75rem] md:text-[0.85rem] font-medium tracking-[0.18em] uppercase">
-                {w.title}
-              </span>
+            <Link key={w.to} to={w.to} className="text-[0.75rem] tracking-[0.18em] uppercase underline-offset-4 hover:underline">
+              {w.title}
             </Link>
           ))}
-        </div>
+        </nav>
       </section>
 
       {/* ---------- House of Jaji's (coming soon) ---------- */}
-      <section className="bg-black text-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-20 md:py-24 grid gap-12 md:grid-cols-2 items-center">
+      <section className="relative overflow-hidden bg-black text-white">
+        <NoirMesh className="absolute inset-0" />
+        <div className="absolute inset-0 bg-black/75" aria-hidden="true" />
+        <div className="relative max-w-7xl mx-auto px-6 lg:px-12 py-20 md:py-24 grid gap-12 md:grid-cols-2 items-center">
           <img
             src={hojImg}
             alt="Architect's render of House of Jaji's in Kollam"
@@ -310,8 +305,10 @@ export default function Home() {
       </section>
 
       {/* ---------- Franchise ---------- */}
-      <section className="bg-black text-white">
-        <div className="max-w-5xl mx-auto px-6 lg:px-12 py-20 md:py-24 text-center flex flex-col items-center gap-6">
+      <section className="relative overflow-hidden bg-black text-white">
+        <NoirMesh className="absolute inset-0" />
+        <div className="absolute inset-0 bg-black/70" aria-hidden="true" />
+        <div className="relative max-w-5xl mx-auto px-6 lg:px-12 py-20 md:py-24 text-center flex flex-col items-center gap-6">
           <p className="text-[0.75rem] tracking-[0.2em] uppercase text-gray-400">Franchise</p>
           <h2 className="text-3xl md:text-5xl font-light">Own a legacy. Build your success with Jaji’s.</h2>
           <p className="text-gray-300 max-w-2xl">

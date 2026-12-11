@@ -18,7 +18,9 @@
 
 html,
 body {
-  overflow-x: hidden;
+  /* clip, not hidden: hidden turns body into a scroll container and breaks
+     position: sticky (the 3D hero pins with sticky). */
+  overflow-x: clip;
   margin: 0;
   padding: 0;
 }

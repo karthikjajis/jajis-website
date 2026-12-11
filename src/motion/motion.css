@@ -1,0 +1,48 @@
+@import "lenis/dist/lenis.css";
+
+/* Thin progress line along the top of the page. */
+.m-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #000;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 200;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  filter: invert(1);
+}
+
+/* Photo frames clip their reveal. */
+.m-clip {
+  overflow: hidden;
+}
+
+/* 3D card tilt with a moving sheen. */
+.m-tilt:not(.absolute):not(.fixed) {
+  position: relative;
+}
+.m-tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+.m-tilt--on {
+  transition-duration: 0.12s;
+}
+.m-tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.28), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.m-tilt--on::after {
+  opacity: 1;
+}

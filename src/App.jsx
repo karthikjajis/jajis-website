@@ -3,6 +3,8 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
+// 3D motion layer (smooth scroll, scroll effects, card tilt) loads after the page.
+const Motion = lazy(() => import("./motion/Motion"));
 import ProtectedRoute from "./components/ProtectedRoute";
 import Home from "./pages/Home";
 import Seo from "./components/Seo";
@@ -99,6 +101,9 @@ export default function App() {
   return (
     <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <ScrollToTop />
+      <Suspense fallback={null}>
+        <Motion />
+      </Suspense>
       <RouteSeo />
       <div className="flex flex-col min-h-screen">
         <Navbar />

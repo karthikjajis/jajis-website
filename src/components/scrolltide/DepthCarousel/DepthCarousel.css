@@ -1,0 +1,109 @@
+/*
+ * Depth Carousel (Scrolltide).
+ *
+ * The frame loop writes transforms in `cqw`, read against the root's
+ * `container-type`, so the scene scales with the component and never
+ * measures itself.
+ */
+
+.dc {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--dc-aspect);
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--dc-bg);
+  outline: none;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Perspective lives here, not on the root: an element with container-type
+   cannot size itself from its own cqw — those resolve against its parent. */
+.dc__view {
+  position: absolute;
+  inset: 0;
+  perspective: calc(var(--dc-perspective) * 100cqw);
+}
+
+.dc.is-dragging {
+  cursor: grabbing;
+}
+
+.dc:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--dc-focus);
+}
+
+/* A zero-size anchor at the centre that preserves 3D, so every card shares
+   one space and they overlap by real depth. */
+.dc__stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+/* Centred on the anchor by translate, not by margin, so a card changing size
+   as it crosses the first place stays centred without re-deriving margins. */
+.dc__card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  overflow: hidden;
+  border-radius: var(--dc-radius);
+  background: var(--dc-card);
+  will-change: transform;
+  cursor: pointer;
+}
+
+.dc__card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* Jaji's: caption printed on the card. */
+.dc__title {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2.2cqw 1.6cqw 1.4cqw;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+  color: #fff;
+  font-size: max(10px, 1.05cqw);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Depth of field. The cards piling up at each side dissolve into frosted
+   glass that clears toward the middle. */
+.dc__edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--dc-edge-width);
+  z-index: 2;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(var(--dc-edge-blur));
+  backdrop-filter: blur(var(--dc-edge-blur));
+}
+.dc__edge--left {
+  left: 0;
+  -webkit-mask-image: linear-gradient(to right, #000, transparent);
+  mask-image: linear-gradient(to right, #000, transparent);
+}
+.dc__edge--right {
+  right: 0;
+  -webkit-mask-image: linear-gradient(to left, #000, transparent);
+  mask-image: linear-gradient(to left, #000, transparent);
+}
