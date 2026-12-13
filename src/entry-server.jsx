@@ -10,6 +10,9 @@ import Home from "./pages/Home";
 import Salons from "./pages/Salons";
 import BookAppointment from "./pages/BookAppointment";
 import KollamSalons from "./pages/KollamSalons";
+import TrivandrumSalon from "./pages/TrivandrumSalon";
+import PriceList from "./pages/PriceList";
+import SpaKollam from "./pages/SpaKollam";
 import SignatureClinic from "./pages/SignatureClinic";
 import Careers from "./pages/Careers";
 import Cosmetics from "./pages/Cosmetics";
@@ -33,6 +36,9 @@ const PAGES = {
   "/salons": Salons,
   "/book": BookAppointment,
   "/kollam": KollamSalons,
+  "/trivandrum": TrivandrumSalon,
+  "/price-list": PriceList,
+  "/spa-kollam": SpaKollam,
   "/skin-hair-clinic": SignatureClinic,
   "/careers": Careers,
   "/cosmetics": Cosmetics,

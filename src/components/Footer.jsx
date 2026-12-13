@@ -8,6 +8,9 @@ const columns = [
     links: [
       ["Book a salon appointment", "/book"],
       ["Salons in Kollam", "/kollam"],
+      ["Salon in Trivandrum", "/trivandrum"],
+      ["Spa in Kollam", "/spa-kollam"],
+      ["Price list", "/price-list"],
       ["Find a salon", "/salons"],
       ["Skin & Hair Clinic", "/skin-hair-clinic"],
       ["Book the Q Café hall", "https://jajisqcafe.com/book"],

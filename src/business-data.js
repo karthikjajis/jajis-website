@@ -1,3 +1,4 @@
+import { PRICE_FAQ_LD, SPA_FAQ_LD } from "./price-data.js";
 // Structured data (schema.org) describing Jaji's as a business, for Google.
 // Salon details checked against each salon's Google Maps listing (Oct 2026).
 export const SITE = "https://www.jajisinnovation.com";
@@ -55,7 +56,9 @@ export const SALON_LD = SALONS.map(([slug, name, street, city, pin, phone, lat, 
   "@type": ["HairSalon", "BeautySalon"],
   "@id": `${SITE}/salons#${slug}`,
   name,
-  url: ["rp-mall-kollam", "polayathodu-kollam"].includes(slug) ? `${SITE}/kollam` : `${SITE}/salons`,
+  url: ["rp-mall-kollam", "polayathodu-kollam"].includes(slug)
+    ? `${SITE}/kollam`
+    : slug === "vazhuthacaud-trivandrum" ? `${SITE}/trivandrum` : `${SITE}/salons`,
   image: LOGO,
   telephone: phone,
   priceRange: "₹₹",
@@ -283,11 +286,57 @@ const KOLLAM_BREADCRUMB_LD = {
   ],
 };
 
+export const TRIVANDRUM_FAQ = [
+  [
+    "Which is a good salon and beauty parlour in Trivandrum?",
+    "Jaji's Innovation at Vazhuthacaud, opposite Trivandrum Club, is a unisex salon, beauty parlour and bridal makeup studio rated 4.7 on Google by more than 2,700 guests. Jaji's has been Kerala's family salon since 2002.",
+  ],
+  [
+    "Where is Jaji's salon in Thiruvananthapuram?",
+    "Ground Floor, KEK Tower, opposite Trivandrum Club, Nandavanam, Vazhuthacaud, Thiruvananthapuram 695014. Call +91 92072 09207.",
+  ],
+  [
+    "Is Jaji's Vazhuthacaud a unisex salon?",
+    "Yes. It is a unisex family salon for women, men and children, with a bride and groom makeover studio.",
+  ],
+  [
+    "Do you do bridal makeup in Trivandrum?",
+    "Yes. Our Vazhuthacaud studio offers bridal, engagement and reception makeup, hairstyling, saree draping and pre-wedding skin and hair care. Call the salon to plan your look and trial.",
+  ],
+  [
+    "What are the salon's opening hours?",
+    "Jaji's Vazhuthacaud is open every day from 10 AM to 9 PM.",
+  ],
+  [
+    "Can I book online?",
+    "Yes. Choose Vazhuthacaud at jajisinnovation.com/book, pick your service and a free time, and pay at the salon. You can also call or walk in.",
+  ],
+];
+
+const TRIVANDRUM_FAQ_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: TRIVANDRUM_FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+};
+
+const crumbs = (name, path) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+    { "@type": "ListItem", position: 2, name: "Salons", item: `${SITE}/salons` },
+    { "@type": "ListItem", position: 3, name, item: `${SITE}${path}` },
+  ],
+});
+
 export const PAGE_LD = {
   "/": SALON_LD,
   "/salons": [...SALON_LD, SALON_FAQ_LD],
   "/skin-hair-clinic": [CLINIC_LD, CLINIC_FAQ_LD],
   "/kollam": [...SALON_LD.slice(0, 2), KOLLAM_FAQ_LD, KOLLAM_BREADCRUMB_LD],
+  "/trivandrum": [SALON_LD.find((x) => x["@id"].endsWith("vazhuthacaud-trivandrum")), TRIVANDRUM_FAQ_LD, crumbs("Salon in Trivandrum", "/trivandrum")],
+  "/price-list": [PRICE_FAQ_LD, crumbs("Price list", "/price-list")],
+  "/spa-kollam": [...SALON_LD.slice(0, 2), SPA_FAQ_LD, crumbs("Spa in Kollam", "/spa-kollam")],
   "/contact": [...SALON_LD, EVENT_VENUE_LD, FOOD_COURT_LD, STUDIO_LD, ACADEMY_LD],
   "/event-hall": [EVENT_VENUE_LD],
   "/food-court": [FOOD_COURT_LD],

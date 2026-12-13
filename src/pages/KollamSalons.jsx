@@ -134,7 +134,7 @@ export default function KollamSalons() {
             </div>
           ))}
         </div>
-        <p className="mt-8 text-center"><Link to="/book" className={btn.solid}>See prices &amp; book online</Link></p>
+        <p className="mt-8 text-center flex flex-col sm:flex-row gap-3 justify-center"><Link to="/book" className={btn.solid}>Book online</Link><Link to="/price-list" className={btn.outline}>See the price list</Link><Link to="/spa-kollam" className={btn.outline}>Spa in Kollam</Link></p>
       </section>
 
       {/* Bridal */}
@@ -168,7 +168,7 @@ export default function KollamSalons() {
             <li>Karunagappally — 4.6★, 2,800+ Google reviews</li>
             <li>Paravur — 4.8★, 1,000+ Google reviews</li>
             <li>Sasthamcotta — 4.6★ on Google</li>
-            <li>Vazhuthacaud, Thiruvananthapuram — 4.7★, 2,700+ Google reviews</li>
+            <li><Link to="/trivandrum" className="underline underline-offset-4">Vazhuthacaud, Thiruvananthapuram</Link> — 4.7★, 2,700+ Google reviews</li>
           </ul>
           <p className="mt-4"><Link to="/salons" className="underline underline-offset-4">All salons, addresses and phone numbers</Link></p>
         </div>

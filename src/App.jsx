@@ -24,6 +24,9 @@ function lazyPage(loader) {
 const Salons = lazyPage(() => import("./pages/Salons"));
 const BookAppointment = lazyPage(() => import("./pages/BookAppointment"));
 const KollamSalons = lazyPage(() => import("./pages/KollamSalons"));
+const TrivandrumSalon = lazyPage(() => import("./pages/TrivandrumSalon"));
+const PriceList = lazyPage(() => import("./pages/PriceList"));
+const SpaKollam = lazyPage(() => import("./pages/SpaKollam"));
 const SignatureClinic = lazyPage(() => import("./pages/SignatureClinic"));
 const Careers = lazyPage(() => import("./pages/Careers"));
 const JobDetails = lazyPage(() => import("./pages/JobDetails"));
@@ -109,6 +112,9 @@ export default function App() {
               <Route path="/salons" element={<Salons />} />
               <Route path="/book" element={<BookAppointment />} />
               <Route path="/kollam" element={<KollamSalons />} />
+              <Route path="/trivandrum" element={<TrivandrumSalon />} />
+              <Route path="/price-list" element={<PriceList />} />
+              <Route path="/spa-kollam" element={<SpaKollam />} />
               <Route path="/skin-hair-clinic" element={<SignatureClinic />} />
               <Route path="/careers" element={<Careers />} />
               <Route path="/careers/:id" element={<JobDetails />} />
