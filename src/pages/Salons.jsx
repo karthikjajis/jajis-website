@@ -59,6 +59,7 @@ const SALON_LOCATIONS = [
     phone: "+91 98479 48242",
     hours: "Open daily 10 AM – 9 PM",
     placeId: "ChIJtU3XcFD8BTsRs7TsnLe-srk",
+    page: "/rp-mall-kollam",
   },
   {
     place: "Polayathodu, Kollam",
@@ -67,6 +68,7 @@ const SALON_LOCATIONS = [
     phone: "+91 97440 12345",
     hours: "Open daily 9 AM – 9 PM",
     placeId: "ChIJvT-crZL8BTsRiW67ISJb_rw",
+    page: "/polayathodu",
   },
   {
     place: "Karunagappally",
@@ -75,6 +77,7 @@ const SALON_LOCATIONS = [
     phone: "+91 88933 88090",
     hours: "Open daily 10 AM – 9 PM",
     placeId: "ChIJlaYFE5ADBjsRPqWN4zMyUB4",
+    page: "/karunagappally",
   },
   {
     place: "Sasthamcotta",
@@ -83,6 +86,7 @@ const SALON_LOCATIONS = [
     phone: "+91 94477 19988",
     hours: "Open daily 10 AM – 8 PM",
     placeId: "ChIJ5xJaFv4HBjsRR8ZwOhQOVu8",
+    page: "/sasthamcotta",
   },
   {
     place: "Paravur",
@@ -91,6 +95,7 @@ const SALON_LOCATIONS = [
     phone: "+91 97440 12345",
     hours: "Open daily 10 AM – 9 PM",
     placeId: "ChIJVatVE93lBTsRpsxi_QfVNME",
+    page: "/paravur",
   },
   {
     place: "Vazhuthacaud, Trivandrum",
@@ -99,6 +104,7 @@ const SALON_LOCATIONS = [
     phone: "+91 92072 09207",
     hours: "Open daily 10 AM – 9 PM",
     placeId: "ChIJQf-URDK7BTsR9Zwy0_MlSmY",
+    page: "/trivandrum",
   },
 ];
 
@@ -255,7 +261,9 @@ export default function Salons() {
             {SALON_LOCATIONS.map((s) => (
               <li key={s.place} className="border-b border-gray-200 py-8 flex flex-col gap-3">
                 <div className="flex items-start justify-between gap-4">
-                  <h3 className="text-[1rem] font-medium tracking-[0.14em]">{s.place}</h3>
+                  <h3 className="text-[1rem] font-medium tracking-[0.14em]">
+                    {s.page ? <Link to={s.page} className="hover:underline underline-offset-4">{s.place}</Link> : s.place}
+                  </h3>
                   {s.soon && (
                     <span className="shrink-0 text-[0.65rem] tracking-[0.16em] uppercase border border-black px-2 py-1">
                       Coming soon
@@ -269,6 +277,9 @@ export default function Salons() {
                 </p>
                 {s.hours && <p className="text-sm text-gray-600">{s.hours}</p>}
                 <div className="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-[0.75rem] font-medium tracking-[0.16em] uppercase">
+                  {s.page && (
+                    <Link to={s.page} className="underline underline-offset-4 hover:no-underline">Salon page</Link>
+                  )}
                   {s.phone && (
                     <a href={`tel:${s.phone.replace(/\s/g, "")}`} className="underline underline-offset-4 hover:no-underline">
                       Call {s.phone}

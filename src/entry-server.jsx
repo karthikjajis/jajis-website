@@ -12,6 +12,7 @@ import BookAppointment from "./pages/BookAppointment";
 import KollamSalons from "./pages/KollamSalons";
 import TrivandrumSalon from "./pages/TrivandrumSalon";
 import PriceList from "./pages/PriceList";
+import BranchSalon from "./pages/BranchSalon";
 import SpaKollam from "./pages/SpaKollam";
 import SignatureClinic from "./pages/SignatureClinic";
 import Careers from "./pages/Careers";
@@ -37,6 +38,11 @@ const PAGES = {
   "/book": BookAppointment,
   "/kollam": KollamSalons,
   "/trivandrum": TrivandrumSalon,
+  "/karunagappally": BranchSalon,
+  "/polayathodu": BranchSalon,
+  "/rp-mall-kollam": BranchSalon,
+  "/sasthamcotta": BranchSalon,
+  "/paravur": BranchSalon,
   "/price-list": PriceList,
   "/spa-kollam": SpaKollam,
   "/skin-hair-clinic": SignatureClinic,

@@ -25,6 +25,7 @@ const Salons = lazyPage(() => import("./pages/Salons"));
 const BookAppointment = lazyPage(() => import("./pages/BookAppointment"));
 const KollamSalons = lazyPage(() => import("./pages/KollamSalons"));
 const TrivandrumSalon = lazyPage(() => import("./pages/TrivandrumSalon"));
+const BranchSalon = lazyPage(() => import("./pages/BranchSalon"));
 const PriceList = lazyPage(() => import("./pages/PriceList"));
 const SpaKollam = lazyPage(() => import("./pages/SpaKollam"));
 const SignatureClinic = lazyPage(() => import("./pages/SignatureClinic"));
@@ -113,6 +114,9 @@ export default function App() {
               <Route path="/book" element={<BookAppointment />} />
               <Route path="/kollam" element={<KollamSalons />} />
               <Route path="/trivandrum" element={<TrivandrumSalon />} />
+              {["/karunagappally", "/polayathodu", "/rp-mall-kollam", "/sasthamcotta", "/paravur"].map((p) => (
+                <Route key={p} path={p} element={<BranchSalon />} />
+              ))}
               <Route path="/price-list" element={<PriceList />} />
               <Route path="/spa-kollam" element={<SpaKollam />} />
               <Route path="/skin-hair-clinic" element={<SignatureClinic />} />

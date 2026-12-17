@@ -131,8 +131,11 @@ export default function TrivandrumSalon() {
         <div>
           <h2 className="text-2xl md:text-3xl">More Jaji's salons</h2>
           <ul className="mt-4 space-y-2 text-gray-700">
-            <li><Link to="/kollam" className="underline underline-offset-4">Kollam — RP Mall &amp; Polayathodu</Link></li>
-            <li>Karunagappally, Sasthamcotta and Paravur</li>
+            <li><Link to="/rp-mall-kollam" className="underline underline-offset-4">RP Mall, Kollam</Link></li>
+            <li><Link to="/polayathodu" className="underline underline-offset-4">Polayathodu, Kollam</Link></li>
+            <li><Link to="/karunagappally" className="underline underline-offset-4">Karunagappally</Link></li>
+            <li><Link to="/sasthamcotta" className="underline underline-offset-4">Sasthamcotta</Link></li>
+            <li><Link to="/paravur" className="underline underline-offset-4">Paravur</Link></li>
             <li><Link to="/skin-hair-clinic" className="underline underline-offset-4">Signature Skin &amp; Hair Clinic, RP Mall, Kollam</Link></li>
           </ul>
           <p className="mt-4"><Link to="/salons" className="underline underline-offset-4">All salons, addresses and phone numbers</Link></p>

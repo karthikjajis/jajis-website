@@ -1,4 +1,5 @@
 import { PRICE_FAQ_LD, SPA_FAQ_LD } from "./price-data.js";
+import { BRANCHES, branchFaq } from "./branches.js";
 // Structured data (schema.org) describing Jaji's as a business, for Google.
 // Salon details checked against each salon's Google Maps listing (Oct 2026).
 export const SITE = "https://www.jajisinnovation.com";
@@ -51,14 +52,21 @@ const SALONS = [
   ["vazhuthacaud-trivandrum", "Jaji's Innovation Unisex Beauty Salon & Bridal Makeup Studio – Vazhuthacaud, Trivandrum", "Ground Floor, KEK Tower, Opposite Trivandrum Club, Nandavanam, Vazhuthacaud", "Thiruvananthapuram", "695014", "+91 92072 09207", 8.5060777, 76.9611105, "10:00", "21:00"],
 ];
 
+const BRANCH_URL = {
+  "rp-mall-kollam": "/rp-mall-kollam",
+  "polayathodu-kollam": "/polayathodu",
+  karunagappally: "/karunagappally",
+  sasthamcotta: "/sasthamcotta",
+  paravur: "/paravur",
+  "vazhuthacaud-trivandrum": "/trivandrum",
+};
+
 export const SALON_LD = SALONS.map(([slug, name, street, city, pin, phone, lat, lng, opens, closes]) => ({
   "@context": "https://schema.org",
   "@type": ["HairSalon", "BeautySalon"],
   "@id": `${SITE}/salons#${slug}`,
   name,
-  url: ["rp-mall-kollam", "polayathodu-kollam"].includes(slug)
-    ? `${SITE}/kollam`
-    : slug === "vazhuthacaud-trivandrum" ? `${SITE}/trivandrum` : `${SITE}/salons`,
+  url: `${SITE}${BRANCH_URL[slug]}`,
   image: LOGO,
   telephone: phone,
   priceRange: "₹₹",
@@ -337,6 +345,16 @@ export const PAGE_LD = {
   "/trivandrum": [SALON_LD.find((x) => x["@id"].endsWith("vazhuthacaud-trivandrum")), TRIVANDRUM_FAQ_LD, crumbs("Salon in Trivandrum", "/trivandrum")],
   "/price-list": [PRICE_FAQ_LD, crumbs("Price list", "/price-list")],
   "/spa-kollam": [...SALON_LD.slice(0, 2), SPA_FAQ_LD, crumbs("Spa in Kollam", "/spa-kollam")],
+  ...Object.fromEntries(
+    Object.entries(BRANCHES).map(([path, b]) => {
+      const ld = SALON_LD.find((x) => x.url === `${SITE}${path}`);
+      return [path, [
+        ld,
+        { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: branchFaq(b).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+        crumbs(`Salon in ${b.place.replace(", Kollam", "")}`, path),
+      ]];
+    }),
+  ),
   "/contact": [...SALON_LD, EVENT_VENUE_LD, FOOD_COURT_LD, STUDIO_LD, ACADEMY_LD],
   "/event-hall": [EVENT_VENUE_LD],
   "/food-court": [FOOD_COURT_LD],
