@@ -250,7 +250,7 @@ const CLINIC_FAQ_LD = {
 export const KOLLAM_FAQ = [
   [
     "Which is the best salon in Kollam?",
-    "Jaji's Innovation has been Kollam's family salon since 2002. Our RP Mall and Polayathodu salons are rated 4.6 on Google by more than 8,400 guests, and offer hair, skin, spa and bridal services under one roof.",
+    "Jaji's Innovation has been Kollam's family salon since 2002. Our RP Mall and Polayathodu salons are rated 4.6 on Google by more than 8,800 guests, and offer hair, skin, spa and bridal services under one roof.",
   ],
   [
     "Which is the best beauty parlour in Kollam?",

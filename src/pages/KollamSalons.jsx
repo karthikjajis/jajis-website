@@ -7,7 +7,7 @@ import bridalImg from "../assets/img/home-bridal.webp";
 import frontImg from "../assets/img/home-salon-front.webp";
 
 // Landing page for "best salon in Kollam" / "salon in Kollam" / "beauty parlour Kollam" searches.
-// Ratings are the Google ratings of each listing (checked Nov 2026) — update them now and then.
+// Ratings are the Google ratings of each listing (checked 17 Dec 2026) — update them now and then.
 
 const SALONS = [
   {
@@ -17,7 +17,7 @@ const SALONS = [
     hours: "Open every day, 10 AM – 9 PM",
     phone: "+91 98479 48242",
     rating: 4.6,
-    reviews: 5991,
+    reviews: 6176,
     maps: "https://maps.google.com/maps?cid=13380967138692215987",
     book: "/book?salon=rp%20mall",
   },
@@ -28,7 +28,7 @@ const SALONS = [
     hours: "Open every day, 9 AM – 9 PM",
     phone: "+91 97440 12345",
     rating: 4.6,
-    reviews: 2479,
+    reviews: 2634,
     maps: "https://maps.google.com/maps?cid=13618422525367905929",
     book: "/book?salon=polayathodu",
   },
