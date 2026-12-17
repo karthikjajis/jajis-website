@@ -28,7 +28,7 @@ export default function ProductDetails() {
   const [isShareOpen, setIsShareOpen] = useState(false);
   const [addingItem, setAddingItem] = useState(false);
   const [message, setMessage] = useState(null);
-  const productLd = useMemo(() => productJsonLd(product, id), [product, id]);
+  const productLd = useMemo(() => productJsonLd(product, product?.slug || id), [product, id]);
 
   const showMessage = (text, type = "success") => {
     setMessage({ text, type });
@@ -40,6 +40,8 @@ export default function ProductDetails() {
       try {
         const res = await API.get(`products/${id}/`);
         setProduct(res.data);
+        // Old number links (/product/31) move to the short-name link.
+        if (res.data.slug && String(id) !== res.data.slug) navigate(`/product/${res.data.slug}`, { replace: true });
         setSelectedImageIndex(0);
         if (res.data.variants.length > 0) {
           setSelectedVariant(res.data.variants[0]);

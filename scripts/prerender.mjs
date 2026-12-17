@@ -94,7 +94,7 @@ for (const p of products) {
   } catch {
     /* fall back to list data */
   }
-  const url = `/product/${p.id}`;
+  const url = `/product/${d.slug || p.slug || p.id}`;
   const variants = Array.isArray(d.variants) ? d.variants : [];
   const images = [d.image1, d.image2, d.image3, d.image4].filter(Boolean);
   const v = variants[0];

@@ -4,6 +4,7 @@ import { API } from "../config/api";
 import { FaHeart, FaRegHeart, FaFilter } from "react-icons/fa";
 import { SkeletonProductCard } from "../components/SkeletonLoader";
 import { addToAnyCart } from "../utils/guestCart";
+import { productPath } from "../utils/productPath";
 
 const FilterContent = ({
   categories,
@@ -385,7 +386,7 @@ export default function EcommerceHome() {
                       </button>
 
                       <div className="w-full aspect-square overflow-hidden">
-                        <Link to={`/product/${product.id}`}>
+                        <Link to={productPath(product)}>
                           <img
                             src={product.image1}
                             alt={product.title}

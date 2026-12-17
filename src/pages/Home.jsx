@@ -17,6 +17,7 @@ const tileEventHall = TILE("tile-eventhall.jpg");
 const tileFoodCourt = TILE("tile-foodcourt.jpg");
 const tileDesign = TILE("tile-design.jpg");
 import { addToAnyCart } from "../utils/guestCart";
+import { productPath } from "../utils/productPath";
 
 const btnSolid =
   "inline-flex items-center justify-center min-w-[180px] px-7 py-4 bg-black text-white text-[0.8rem] font-medium tracking-[0.18em] uppercase hover:bg-gray-800 transition-colors";
@@ -69,7 +70,7 @@ function ProductCard({ product, onAdd, adding }) {
 
   return (
     <div className="flex flex-col gap-2">
-      <Link to={`/product/${product.id}`} className="relative block bg-gray-100 p-6 group">
+      <Link to={productPath(product)} className="relative block bg-gray-100 p-6 group">
         {off > 0 && (
           <span className="absolute top-3 left-3 bg-black text-white text-[0.7rem] tracking-[0.12em] px-2 py-1">
             −{off}%
@@ -85,7 +86,7 @@ function ProductCard({ product, onAdd, adding }) {
         />
       </Link>
       <Link
-        to={`/product/${product.id}`}
+        to={productPath(product)}
         className="mt-2 text-[0.9rem] font-medium tracking-[0.08em] uppercase leading-snug hover:underline underline-offset-4"
       >
         {product.title}

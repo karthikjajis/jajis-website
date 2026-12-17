@@ -3,6 +3,7 @@ import { Trash2, ShoppingCart, Heart } from "lucide-react";
 import { Link } from "react-router-dom";
 import { API } from "../config/api";
 import { SkeletonWishlistItem } from "../components/SkeletonLoader";
+import { productPath } from "../utils/productPath";
 
 export default function Wishlist() {
   const [items, setItems] = useState([]);
@@ -221,7 +222,7 @@ export default function Wishlist() {
                       </button>
 
                       <Link
-                        to={`/product/${variant.product ? variant.product.id : ""}`}
+                        to={productPath(variant.product)}
                         className="flex items-center justify-center gap-2 border border-gray-200 px-4 py-2 text-xs"
                       >
                         View

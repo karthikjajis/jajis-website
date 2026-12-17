@@ -2,11 +2,233 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [{ "source": "/:path*", "destination": "/app.html" }],
+  "redirects": [
+    {
+      "source": "/product/15",
+      "destination": "/product/jajis-vitamin-c-serum-mature-skin",
+      "permanent": true
+    },
+    {
+      "source": "/product/18",
+      "destination": "/product/jajis-vitamin-c-serum-young-skin",
+      "permanent": true
+    },
+    {
+      "source": "/product/19",
+      "destination": "/product/jajis-under-eye-cream",
+      "permanent": true
+    },
+    {
+      "source": "/product/20",
+      "destination": "/product/jajis-pimple-control-spot-cream",
+      "permanent": true
+    },
+    {
+      "source": "/product/21",
+      "destination": "/product/jajis-tea-tree-anti-dandruff-shampoo",
+      "permanent": true
+    },
+    {
+      "source": "/product/25",
+      "destination": "/product/schwarzkopf-color-freeze-shampoo",
+      "permanent": true
+    },
+    {
+      "source": "/product/26",
+      "destination": "/product/de-fabulous-reviver-shampoo",
+      "permanent": true
+    },
+    {
+      "source": "/product/27",
+      "destination": "/product/de-fabulous-reviver-conditioner",
+      "permanent": true
+    },
+    {
+      "source": "/product/28",
+      "destination": "/product/schwarzkopf-color-freeze-conditioner",
+      "permanent": true
+    },
+    {
+      "source": "/product/29",
+      "destination": "/product/jajis-whitening-depigmentation-cream",
+      "permanent": true
+    },
+    {
+      "source": "/product/30",
+      "destination": "/product/schwarzkopf-color-freeze-treatment-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/31",
+      "destination": "/product/jajis-rosemary-hair-growth-gel",
+      "permanent": true
+    },
+    {
+      "source": "/product/33",
+      "destination": "/product/schwarzkopf-peptide-repair-rescue-treatment",
+      "permanent": true
+    },
+    {
+      "source": "/product/35",
+      "destination": "/product/schwarzkopf-peptide-repair-rescue-shampoo",
+      "permanent": true
+    },
+    {
+      "source": "/product/36",
+      "destination": "/product/schwarzkopf-peptide-repair-rescue-conditioner",
+      "permanent": true
+    },
+    {
+      "source": "/product/37",
+      "destination": "/product/jajis-glutaglow-orange-sugar-free",
+      "permanent": true
+    },
+    {
+      "source": "/product/38",
+      "destination": "/product/schwarzkopf-time-restore-shampoo",
+      "permanent": true
+    },
+    {
+      "source": "/product/39",
+      "destination": "/product/schwarzkopf-time-restore-conditioner",
+      "permanent": true
+    },
+    {
+      "source": "/product/40",
+      "destination": "/product/schwarzkopf-time-restore-treatment",
+      "permanent": true
+    },
+    {
+      "source": "/product/42",
+      "destination": "/product/jajis-amla-keratin-shampoo",
+      "permanent": true
+    },
+    {
+      "source": "/product/43",
+      "destination": "/product/schwarzkopf-bc-root-activating-shampoo",
+      "permanent": true
+    },
+    {
+      "source": "/product/44",
+      "destination": "/product/jajis-almond-aloevera-conditioner",
+      "permanent": true
+    },
+    {
+      "source": "/product/45",
+      "destination": "/product/schwarzkopf-bc-anti-dandruff-shampoo",
+      "permanent": true
+    },
+    {
+      "source": "/product/46",
+      "destination": "/product/schwarzkopf-osis-mess-up-matte-paste",
+      "permanent": true
+    },
+    {
+      "source": "/product/47",
+      "destination": "/product/schwarzkopf-osis-flex-wax",
+      "permanent": true
+    },
+    {
+      "source": "/product/48",
+      "destination": "/product/schwarzkopf-osis-dust-it-volume-powder",
+      "permanent": true
+    },
+    {
+      "source": "/product/49",
+      "destination": "/product/schwarzkopf-spa-essence-enriching-masque",
+      "permanent": true
+    },
+    {
+      "source": "/product/50",
+      "destination": "/product/schwarzkopf-spa-essence-hydrating-masque",
+      "permanent": true
+    },
+    {
+      "source": "/product/51",
+      "destination": "/product/jajis-papaya-hibiscus-moisturizer",
+      "permanent": true
+    },
+    {
+      "source": "/product/52",
+      "destination": "/product/jajis-rose-patchouli-face-wash",
+      "permanent": true
+    },
+    {
+      "source": "/product/53",
+      "destination": "/product/jajis-neem-gotukola-face-wash",
+      "permanent": true
+    },
+    {
+      "source": "/product/54",
+      "destination": "/product/jajis-dissolvable-sheet-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/55",
+      "destination": "/product/jajis-spf-50-sunscreen",
+      "permanent": true
+    },
+    {
+      "source": "/product/56",
+      "destination": "/product/godrej-probio-smoothening-defrizz-cream",
+      "permanent": true
+    },
+    {
+      "source": "/product/57",
+      "destination": "/product/godrej-probio-moisturizing-spray-conditioner",
+      "permanent": true
+    },
+    {
+      "source": "/product/58",
+      "destination": "/product/godrej-probio-protect-shine-serum",
+      "permanent": true
+    },
+    {
+      "source": "/product/69",
+      "destination": "/product/3tenx-hydrarevive-shampoo",
+      "permanent": true
+    },
+    {
+      "source": "/product/70",
+      "destination": "/product/3tenx-hydrarevive-conditioner",
+      "permanent": true
+    },
+    {
+      "source": "/product/71",
+      "destination": "/product/3tenx-hydrarevive-hair-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/73",
+      "destination": "/product/3tenx-ultimate-revitalize-shampoo",
+      "permanent": true
+    },
+    {
+      "source": "/product/74",
+      "destination": "/product/3tenx-ultimate-revitalize-conditioner",
+      "permanent": true
+    },
+    {
+      "source": "/product/75",
+      "destination": "/product/3tenx-ultimate-revitalize-hair-mask",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/:path*",
+      "destination": "/app.html"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }

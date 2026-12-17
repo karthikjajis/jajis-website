@@ -18,6 +18,7 @@ import {
   clearGuestCart, getGuestCart, guestToken, mergeGuestCartIntoAccount, removeFromGuestCart, setGuestQty,
 } from "../utils/guestCart";
 import { shippingFor } from "../utils/shipping";
+import { productPath } from "../utils/productPath";
 
 const ALL_DISTRICTS = [...new Set(Object.values(INDIA_DISTRICTS).flat())].sort((a, b) => a.localeCompare(b));
 const districtsFor = (state) => {
@@ -492,7 +493,7 @@ export default function CartPage() {
                           }`}
                           onClick={() => {
                             if (v.stock > 0) {
-                              navigate(`/product/${v.product.id}`);
+                              navigate(productPath(v.product));
                             }
                           }}
                         >
