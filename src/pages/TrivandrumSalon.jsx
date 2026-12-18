@@ -6,7 +6,7 @@ import heroImg from "../assets/img/home-salon-interior.webp";
 import bridalImg from "../assets/img/home-bridal.webp";
 
 // Landing page for "beauty parlour Trivandrum" / "best salon in Trivandrum" / "hair salon Trivandrum" searches.
-// Rating is the Google rating of the Vazhuthacaud listing (checked Nov 2026) — update it now and then.
+// Rating is the Google rating of the Vazhuthacaud listing (checked Dec 2026) — update it now and then.
 
 const SALON = {
   name: "Jaji's Innovation – Vazhuthacaud",
@@ -15,7 +15,7 @@ const SALON = {
   hours: "Open every day, 10 AM – 9 PM",
   phone: "+91 92072 09207",
   rating: 4.7,
-  reviews: "2,700+",
+  reviews: "2,800+",
   maps: "https://www.google.com/maps/search/?api=1&query=Jaji's%20Innovation%20Vazhuthacaud%20Thiruvananthapuram",
   book: "/book?salon=vazhuthacaud",
 };
@@ -41,7 +41,7 @@ export default function TrivandrumSalon() {
         <img src={heroImg} alt="A Jaji's Innovation salon" fetchpriority="high" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-end text-center text-white px-6 pb-14 md:pb-20 gap-5">
           <p className="text-[0.75rem] tracking-[0.2em] uppercase text-gray-200">Jaji's Innovation · Vazhuthacaud</p>
-          <h1 className="text-[2rem] sm:text-5xl lg:text-6xl max-w-4xl">Salon &amp; beauty parlour in Trivandrum</h1>
+          <h1 className="text-[2rem] sm:text-5xl lg:text-6xl max-w-4xl">Jaji's Vazhuthacaud — salon &amp; beauty parlour in Trivandrum</h1>
           <p className="text-base md:text-lg max-w-2xl">
             <FaStar className="inline -mt-1 mr-1" aria-hidden="true" />{SALON.rating} on Google from {SALON.reviews} reviews — opposite
             Trivandrum Club, Vazhuthacaud.
@@ -144,7 +144,7 @@ export default function TrivandrumSalon() {
 
       <section className="bg-gray-100 py-16 md:py-20">
         <div className="max-w-3xl mx-auto px-6">
-          <h2 className="text-3xl md:text-4xl text-center">Questions about our Trivandrum salon</h2>
+          <h2 className="text-3xl md:text-4xl text-center">Questions about Jaji's Vazhuthacaud</h2>
           <div className="mt-10 divide-y divide-gray-300 border-y border-gray-300">
             {TRIVANDRUM_FAQ.map(([q, a]) => (
               <details key={q} className="group py-5">

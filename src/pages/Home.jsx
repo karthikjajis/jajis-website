@@ -299,6 +299,14 @@ export default function Home() {
           <p>
             <Link to="/kollam" className="underline underline-offset-4">Our salons &amp; beauty parlours in Kollam — RP Mall &amp; Polayathodu</Link>
           </p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-700" aria-label="Jaji’s salons">
+            <li><Link to="/rp-mall-kollam" className="underline underline-offset-4">Jaji’s RP Mall, Kollam</Link></li>
+            <li><Link to="/polayathodu" className="underline underline-offset-4">Jaji’s Polayathodu</Link></li>
+            <li><Link to="/karunagappally" className="underline underline-offset-4">Jaji’s Karunagappally</Link></li>
+            <li><Link to="/sasthamcotta" className="underline underline-offset-4">Jaji’s Sasthamcotta</Link></li>
+            <li><Link to="/paravur" className="underline underline-offset-4">Jaji’s Paravur</Link></li>
+            <li><Link to="/trivandrum" className="underline underline-offset-4">Jaji’s Vazhuthacaud, Trivandrum</Link></li>
+          </ul>
           <div className="flex flex-col sm:flex-row gap-3">
             <Link to="/book" className={btnSolid}>
               Book now

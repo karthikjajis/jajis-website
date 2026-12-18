@@ -170,7 +170,7 @@ export default function KollamSalons() {
             <li><Link to="/karunagappally" className="underline underline-offset-4">Karunagappally</Link> — 4.6★, 2,800+ Google reviews</li>
             <li><Link to="/paravur" className="underline underline-offset-4">Paravur</Link> — 4.8★, 1,000+ Google reviews</li>
             <li><Link to="/sasthamcotta" className="underline underline-offset-4">Sasthamcotta</Link> — 4.6★, 440+ Google reviews</li>
-            <li><Link to="/trivandrum" className="underline underline-offset-4">Vazhuthacaud, Thiruvananthapuram</Link> — 4.7★, 2,700+ Google reviews</li>
+            <li><Link to="/trivandrum" className="underline underline-offset-4">Vazhuthacaud, Thiruvananthapuram</Link> — 4.7★, 2,800+ Google reviews</li>
           </ul>
           <p className="mt-4"><Link to="/salons" className="underline underline-offset-4">All salons, addresses and phone numbers</Link></p>
         </div>

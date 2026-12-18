@@ -297,10 +297,10 @@ const KOLLAM_BREADCRUMB_LD = {
 export const TRIVANDRUM_FAQ = [
   [
     "Which is a good salon and beauty parlour in Trivandrum?",
-    "Jaji's Innovation at Vazhuthacaud, opposite Trivandrum Club, is a unisex salon, beauty parlour and bridal makeup studio rated 4.7 on Google by more than 2,700 guests. Jaji's has been Kerala's family salon since 2002.",
+    "Jaji's Innovation at Vazhuthacaud, opposite Trivandrum Club, is a unisex salon, beauty parlour and bridal makeup studio rated 4.7 on Google by more than 2,800 guests. Jaji's has been Kerala's family salon since 2002.",
   ],
   [
-    "Where is Jaji's salon in Thiruvananthapuram?",
+    "Where is Jaji's Vazhuthacaud salon in Trivandrum?",
     "Ground Floor, KEK Tower, opposite Trivandrum Club, Nandavanam, Vazhuthacaud, Thiruvananthapuram 695014. Call +91 92072 09207.",
   ],
   [
