@@ -78,7 +78,7 @@ ${form.message}`;
 
   return (
     <div className="bg-white text-black pt-24">
-      <PageHero image={heroImg} alt="A Jaji's salon" kicker="We’re here to help" title="Contact us" subtitle="Questions, appointments or partnerships — get in touch." />
+      <PageHero image={heroImg} alt="A Jaji's salon" kicker="We’re here to help" title="Contact Jaji’s" subtitle="Phone numbers, addresses and directions for all our salons." />
 
       <section className={`${wrap} ${sectionPad} grid gap-14 lg:grid-cols-[1fr_1.2fr]`}>
         <div className="flex flex-col gap-8">
@@ -144,7 +144,7 @@ ${form.message}`;
       <section id="locations" className="border-t border-gray-200 scroll-mt-24">
         <div className={`${wrap} ${sectionPad}`}>
           <SectionTitle title="Our locations & ventures" sub="Experience the Jaji’s lifestyle across Kerala." />
-          <h3 className="text-[0.85rem] font-medium tracking-[0.18em] mb-4">Salons</h3>
+          <h3 className="text-[0.85rem] font-medium tracking-[0.18em] mb-4">Jaji’s salon phone numbers &amp; addresses</h3>
           <PlaceList items={salons} />
           <h3 className="text-[0.85rem] font-medium tracking-[0.18em] mt-16 mb-4">Café, food, studio &amp; academy</h3>
           <PlaceList items={ventures} />

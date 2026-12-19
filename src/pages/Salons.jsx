@@ -262,7 +262,7 @@ export default function Salons() {
               <li key={s.place} className="border-b border-gray-200 py-8 flex flex-col gap-3">
                 <div className="flex items-start justify-between gap-4">
                   <h3 className="text-[1rem] font-medium tracking-[0.14em]">
-                    {s.page ? <Link to={s.page} className="hover:underline underline-offset-4">{s.place}</Link> : s.place}
+                    {s.page ? <Link to={s.page} className="hover:underline underline-offset-4">Jaji’s {s.place}</Link> : s.place}
                   </h3>
                   {s.soon && (
                     <span className="shrink-0 text-[0.65rem] tracking-[0.16em] uppercase border border-black px-2 py-1">
