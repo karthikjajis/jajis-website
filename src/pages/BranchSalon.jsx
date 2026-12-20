@@ -30,6 +30,9 @@ const OTHERS = [
   ["/trivandrum", "Vazhuthacaud, Thiruvananthapuram"],
 ];
 
+// The two Kollam city salons listed on the spa page.
+const SPA_PATHS = ["/rp-mall-kollam", "/polayathodu"];
+
 export default function BranchSalon() {
   const path = useLocation().pathname.replace(/\/+$/, "") || "/";
   const b = BRANCHES[path] || BRANCHES["/karunagappally"];
@@ -99,6 +102,7 @@ export default function BranchSalon() {
           <p className="mt-8 text-center flex flex-col sm:flex-row gap-3 justify-center">
             <Link to={book} className={btn.solid}>Book online</Link>
             <Link to="/price-list" className={btn.outline}>See prices</Link>
+            {SPA_PATHS.includes(path) && <Link to="/spa-kollam" className={btn.outline}>Spa in Kollam</Link>}
           </p>
         </div>
       </section>

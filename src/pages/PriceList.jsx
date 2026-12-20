@@ -70,6 +70,7 @@ export default function PriceList() {
           <p className="mt-10 text-center flex flex-col sm:flex-row gap-3 justify-center">
             <Link to="/book" className={btn.solid}>Book an appointment</Link>
             <Link to="/kollam" className={btn.outline}>Our Kollam salons</Link>
+            <Link to="/spa-kollam" className={btn.outline}>Spa in Kollam</Link>
           </p>
         </div>
       </section>
