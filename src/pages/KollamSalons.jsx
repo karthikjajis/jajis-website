@@ -7,7 +7,7 @@ import bridalImg from "../assets/img/home-bridal.webp";
 import frontImg from "../assets/img/home-salon-front.webp";
 
 // Landing page for "best salon in Kollam" / "salon in Kollam" / "beauty parlour Kollam" searches.
-// Ratings are the Google ratings of each listing (checked 17 Dec 2026) — update them now and then.
+// Ratings are the Google ratings of each listing (checked 21 Dec 2026) — update them now and then.
 
 const SALONS = [
   {
@@ -17,9 +17,11 @@ const SALONS = [
     hours: "Open every day, 10 AM – 9 PM",
     phone: "+91 98479 48242",
     rating: 4.6,
-    reviews: 6176,
+    reviews: 6223,
     maps: "https://maps.google.com/maps?cid=13380967138692215987",
     book: "/book?salon=rp%20mall",
+    page: "/rp-mall-kollam",
+    short: "RP Mall",
   },
   {
     name: "Jaji's Express Family Salon – Polayathodu",
@@ -28,9 +30,11 @@ const SALONS = [
     hours: "Open every day, 9 AM – 9 PM",
     phone: "+91 97440 12345",
     rating: 4.6,
-    reviews: 2634,
+    reviews: 2711,
     maps: "https://maps.google.com/maps?cid=13618422525367905929",
     book: "/book?salon=polayathodu",
+    page: "/polayathodu",
+    short: "Polayathodu",
   },
 ];
 
@@ -116,6 +120,7 @@ export default function KollamSalons() {
                   <Link to={s.book} className={btn.solid}>Book here</Link>
                   <a href={s.maps} target="_blank" rel="noopener noreferrer" className={btn.outline}>Directions</a>
                 </div>
+                <p className="text-sm"><Link to={s.page} className="underline underline-offset-4">Jaji's {s.short}: reviews, services and opening hours</Link></p>
               </article>
             ))}
           </div>
@@ -165,12 +170,12 @@ export default function KollamSalons() {
         <div>
           <h2 className="text-2xl md:text-3xl">More Jaji's salons nearby</h2>
           <ul className="mt-4 space-y-2 text-gray-700">
-            <li><Link to="/rp-mall-kollam" className="underline underline-offset-4">RP Mall, Kollam</Link> — 4.6★, 6,100+ Google reviews</li>
-            <li><Link to="/polayathodu" className="underline underline-offset-4">Polayathodu, Kollam</Link> — 4.6★, 2,600+ Google reviews</li>
-            <li><Link to="/karunagappally" className="underline underline-offset-4">Karunagappally</Link> — 4.6★, 2,800+ Google reviews</li>
+            <li><Link to="/rp-mall-kollam" className="underline underline-offset-4">RP Mall, Kollam</Link> — 4.6★, 6,200+ Google reviews</li>
+            <li><Link to="/polayathodu" className="underline underline-offset-4">Polayathodu, Kollam</Link> — 4.6★, 2,700+ Google reviews</li>
+            <li><Link to="/karunagappally" className="underline underline-offset-4">Karunagappally</Link> — 4.6★, 2,900+ Google reviews</li>
             <li><Link to="/paravur" className="underline underline-offset-4">Paravur</Link> — 4.8★, 1,000+ Google reviews</li>
             <li><Link to="/sasthamcotta" className="underline underline-offset-4">Sasthamcotta</Link> — 4.6★, 440+ Google reviews</li>
-            <li><Link to="/trivandrum" className="underline underline-offset-4">Vazhuthacaud, Thiruvananthapuram</Link> — 4.7★, 2,800+ Google reviews</li>
+            <li><Link to="/trivandrum" className="underline underline-offset-4">Vazhuthacaud, Thiruvananthapuram</Link> — 4.7★, 2,900+ Google reviews</li>
           </ul>
           <p className="mt-4"><Link to="/salons" className="underline underline-offset-4">All salons, addresses and phone numbers</Link></p>
         </div>

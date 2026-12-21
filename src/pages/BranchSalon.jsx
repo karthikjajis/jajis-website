@@ -71,6 +71,9 @@ export default function BranchSalon() {
             <li className="border border-gray-200 py-5"><b className="block text-2xl">{b.reviews}</b><span className="text-xs text-gray-600">Google reviews</span></li>
             <li className="border border-gray-200 py-5"><b className="block text-2xl">2002</b><span className="text-xs text-gray-600">Jaji's since</span></li>
           </ul>
+          <p className="mt-4 text-sm">
+            <a href={mapsUrl(b)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Read Google reviews of Jaji's {short}</a>
+          </p>
         </div>
         <article id="visit" className="bg-gray-100 p-6 md:p-8 flex flex-col gap-4 scroll-mt-24">
           <div>

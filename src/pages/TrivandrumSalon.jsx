@@ -15,8 +15,8 @@ const SALON = {
   hours: "Open every day, 10 AM – 9 PM",
   phone: "+91 92072 09207",
   rating: 4.7,
-  reviews: "2,800+",
-  maps: "https://www.google.com/maps/search/?api=1&query=Jaji's%20Innovation%20Vazhuthacaud%20Thiruvananthapuram",
+  reviews: "2,900+",
+  maps: "https://www.google.com/maps/search/?api=1&query=Jaji's%20Innovation%20Vazhuthacaud%20Thiruvananthapuram&query_place_id=ChIJQf-URDK7BTsR9Zwy0_MlSmY",
   book: "/book?salon=vazhuthacaud",
 };
 
@@ -72,6 +72,9 @@ export default function TrivandrumSalon() {
             <li className="border border-gray-200 py-5"><b className="block text-2xl">{SALON.reviews}</b><span className="text-xs text-gray-600">Google reviews</span></li>
             <li className="border border-gray-200 py-5"><b className="block text-2xl">2002</b><span className="text-xs text-gray-600">Jaji's since</span></li>
           </ul>
+          <p className="mt-4 text-sm">
+            <a href={SALON.maps} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Read Google reviews of Jaji's Vazhuthacaud</a>
+          </p>
         </div>
         <article id="visit" className="bg-gray-100 p-6 md:p-8 flex flex-col gap-4 scroll-mt-24">
           <div>

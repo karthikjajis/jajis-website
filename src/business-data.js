@@ -250,7 +250,7 @@ const CLINIC_FAQ_LD = {
 export const KOLLAM_FAQ = [
   [
     "Which is the best salon in Kollam?",
-    "Jaji's Innovation has been Kollam's family salon since 2002. Our RP Mall and Polayathodu salons are rated 4.6 on Google by more than 8,800 guests, and offer hair, skin, spa and bridal services under one roof.",
+    "Jaji's Innovation has been Kollam's family salon since 2002. Our RP Mall and Polayathodu salons are rated 4.6 on Google by more than 8,900 guests, and offer hair, skin, spa and bridal services under one roof.",
   ],
   [
     "Which is the best beauty parlour in Kollam?",
@@ -297,7 +297,11 @@ const KOLLAM_BREADCRUMB_LD = {
 export const TRIVANDRUM_FAQ = [
   [
     "Which is a good salon and beauty parlour in Trivandrum?",
-    "Jaji's Innovation at Vazhuthacaud, opposite Trivandrum Club, is a unisex salon, beauty parlour and bridal makeup studio rated 4.7 on Google by more than 2,800 guests. Jaji's has been Kerala's family salon since 2002.",
+    "Jaji's Innovation at Vazhuthacaud, opposite Trivandrum Club, is a unisex salon, beauty parlour and bridal makeup studio rated 4.7 on Google by more than 2,900 guests. Jaji's has been Kerala's family salon since 2002.",
+  ],
+  [
+    "What are the reviews like for Jaji's Vazhuthacaud?",
+    "Jaji's Vazhuthacaud is rated 4.7 out of 5 on Google from 2,900+ reviews (December 2026). To read what guests say, use the \"Read Google reviews\" link on this page — it opens the salon's own Google Maps listing.",
   ],
   [
     "Where is Jaji's Vazhuthacaud salon in Trivandrum?",

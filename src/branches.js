@@ -13,12 +13,12 @@ export const BRANCHES = {
     hours: "Open every day, 10 AM – 9 PM",
     phone: "+91 88933 88090",
     rating: 4.6,
-    reviews: "2,800+",
+    reviews: "2,900+",
     placeId: "ChIJlaYFE5ADBjsRPqWN4zMyUB4",
     book: "b91d5d8c-8353-4c83-b024-dc26a7e26249",
     image: "saloon-7",
     intro:
-      "Our Karunagappally salon is one of Jaji's busiest, trusted by more than 2,800 Google reviewers. It is a full unisex salon and beauty parlour on the 2nd floor of KC Center, right by the KSRTC bus stand — haircuts, colour, keratin and smoothening, hair spa, facials, threading, waxing, manicure, pedicure, massage and complete bride and groom makeovers.",
+      "Our Karunagappally salon is one of Jaji's busiest, trusted by more than 2,900 Google reviewers. It is a full unisex salon and beauty parlour on the 2nd floor of KC Center, right by the KSRTC bus stand — haircuts, colour, keratin and smoothening, hair spa, facials, threading, waxing, manicure, pedicure, massage and complete bride and groom makeovers.",
     areas: ["Karunagappally town", "Oachira", "Clappana", "Thodiyoor", "Kulasekharapuram", "Thazhava", "Puthiyakavu", "Alappad", "Vavvakavu", "Pavumba", "Chavara", "Kallelibhagom"],
   },
   "/polayathodu": {
@@ -32,7 +32,7 @@ export const BRANCHES = {
     hours: "Open every day, 9 AM – 9 PM",
     phone: "+91 97440 12345",
     rating: 4.6,
-    reviews: "2,600+",
+    reviews: "2,700+",
     placeId: "ChIJvT-crZL8BTsRiW67ISJb_rw",
     book: "d7373576-5519-4cb4-a344-8616e6dcbae2",
     image: "saloon-3",
@@ -51,12 +51,12 @@ export const BRANCHES = {
     hours: "Open every day, 10 AM – 9 PM",
     phone: "+91 98479 48242",
     rating: 4.6,
-    reviews: "6,100+",
+    reviews: "6,200+",
     placeId: "ChIJtU3XcFD8BTsRs7TsnLe-srk",
     book: "2aafbfba-1e55-42bd-8c9b-4407b2b2595c",
     image: "saloon-4",
     intro:
-      "Our flagship salon at RP Mall is Jaji's most-reviewed salon, with more than 6,100 Google reviews. It is a unisex salon, beauty parlour, kids' salon (Jaji's Junior) and bride and groom makeover studio in one — with parking in the mall and Jaji's Signature Skin & Hair Clinic on the same floor for doctor-led skin and hair treatments.",
+      "Our flagship salon at RP Mall is Jaji's most-reviewed salon, with more than 6,200 Google reviews. It is a unisex salon, beauty parlour, kids' salon (Jaji's Junior) and bride and groom makeover studio in one — with parking in the mall and Jaji's Signature Skin & Hair Clinic on the same floor for doctor-led skin and hair treatments.",
     areas: ["Chinnakada", "Taluk Kachery", "Kollam Beach", "Asramam", "Andamukkam", "Cantonment", "Thevally", "Kadappakada", "Uliyakovil", "Kavanad", "Sakthikulangara", "Thangassery"],
   },
   "/sasthamcotta": {
@@ -111,6 +111,10 @@ export function branchFaq(b) {
     [
       `Which is a good salon and beauty parlour in ${short}?`,
       `${b.name} is a unisex salon, beauty parlour and bridal makeup studio rated ${b.rating} on Google by ${b.reviews} guests. Jaji's has been Kerala's family salon since 2002.`,
+    ],
+    [
+      `What are the reviews like for Jaji's ${short}?`,
+      `Jaji's ${short} is rated ${b.rating} out of 5 on Google from ${b.reviews} reviews (December 2026). To read what guests say, use the "Read Google reviews" link on this page — it opens the salon's own Google Maps listing.`,
     ],
     [`Where is Jaji's salon in ${short}?`, `${b.address}. Call ${b.phone}.`],
     [`What are the opening hours of Jaji's ${short}?`, `${b.hours.replace("Open every day, ", "Open every day from ").replace("–", "to")}, including Sundays.`],
