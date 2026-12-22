@@ -283,9 +283,9 @@ export default function BookAppointment() {
           <div className="mt-10 grid sm:grid-cols-2 gap-4">
             {centers.map((c) => (
               <button key={c.id} type="button" onClick={() => chooseCenter(c)}
-                className={`text-left border p-5 hover:border-black transition-colors ${center?.id === c.id ? "border-black" : "border-gray-200"}`}>
+                className={`text-left tracking-normal border p-5 hover:border-black transition-colors ${center?.id === c.id ? "border-black" : "border-gray-200"}`}>
                 <p className="text-lg">{c.name}</p>
-                {c.address && <p className="mt-2 text-sm text-gray-600 flex gap-2"><MapPin size={16} className="shrink-0 mt-0.5" />{c.address}</p>}
+                {c.address && <p className="mt-2 text-[0.95rem] text-gray-600 leading-relaxed flex gap-2"><MapPin size={16} className="shrink-0 mt-0.5" />{c.address}</p>}
               </button>
             ))}
             {!centers.length && status && <p className="text-gray-600">No salons are taking online bookings right now. Please call the salon.</p>}
@@ -311,13 +311,13 @@ export default function BookAppointment() {
                   {list.map((s) => (
                     <li key={s.id}>
                       <button type="button" onClick={() => chooseService(s)}
-                        className={`w-full text-left flex justify-between gap-4 py-4 px-2 hover:bg-gray-50 ${service?.id === s.id ? "bg-gray-50" : ""}`}>
+                        className={`w-full text-left tracking-normal flex justify-between gap-4 py-4 px-2 hover:bg-gray-50 ${service?.id === s.id ? "bg-gray-50" : ""}`}>
                         <span>
-                          <span className="block">{s.name}</span>
-                          {s.description ? <span className="block text-sm text-gray-500 mt-0.5">{s.description}</span> : null}
-                          {s.duration ? <span className="text-sm text-gray-500 inline-flex items-center gap-1 mt-1"><Clock size={14} />{mins(s.duration)}</span> : null}
+                          <span className="block text-[1.05rem] md:text-lg font-medium leading-snug">{s.name}</span>
+                          {s.description ? <span className="block text-[0.95rem] md:text-base text-gray-600 leading-relaxed mt-1">{s.description}</span> : null}
+                          {s.duration ? <span className="text-[0.95rem] text-gray-600 inline-flex items-center gap-1.5 mt-1.5"><Clock size={16} />{mins(s.duration)}</span> : null}
                         </span>
-                        <span className="shrink-0 text-right">{s.price ? <><span className="text-xs text-gray-500">from </span>{inr(s.price)}</> : null}</span>
+                        <span className="shrink-0 text-right text-[1.05rem] md:text-lg font-medium whitespace-nowrap">{s.price ? <><span className="text-sm font-normal text-gray-600">from </span>{inr(s.price)}</> : null}</span>
                       </button>
                     </li>
                   ))}
