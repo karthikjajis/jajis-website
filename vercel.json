@@ -4,6 +4,41 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/b",
+      "destination": "/book?utm_source=link",
+      "permanent": false
+    },
+    {
+      "source": "/b/trivandrum",
+      "destination": "/book?salon=4733307c-c100-4923-8034-4b4cacef1249&utm_source=link",
+      "permanent": false
+    },
+    {
+      "source": "/b/paravur",
+      "destination": "/book?salon=2e221306-7850-4b36-8f13-575b31440568&utm_source=link",
+      "permanent": false
+    },
+    {
+      "source": "/b/sasthamcotta",
+      "destination": "/book?salon=544211c4-9bf4-45d7-92ab-7524740bcd9f&utm_source=link",
+      "permanent": false
+    },
+    {
+      "source": "/b/karunagappally",
+      "destination": "/book?salon=b91d5d8c-8353-4c83-b024-dc26a7e26249&utm_source=link",
+      "permanent": false
+    },
+    {
+      "source": "/b/polayathodu",
+      "destination": "/book?salon=d7373576-5519-4cb4-a344-8616e6dcbae2&utm_source=link",
+      "permanent": false
+    },
+    {
+      "source": "/b/rp-mall",
+      "destination": "/book?salon=2aafbfba-1e55-42bd-8c9b-4407b2b2595c&utm_source=link",
+      "permanent": false
+    },
+    {
       "source": "/product/15",
       "destination": "/product/jajis-vitamin-c-serum-mature-skin",
       "permanent": true
