@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { CheckCircle, ChevronLeft, Clock, MapPin, Search } from "lucide-react";
+import { CheckCircle, ChevronLeft, Clock, MapPin, Phone, Search } from "lucide-react";
 import { API } from "../config/api";
 import { btn, eyebrow } from "../components/ui";
 
@@ -282,11 +282,19 @@ export default function BookAppointment() {
         {status && step === 0 && (
           <div className="mt-10 grid sm:grid-cols-2 gap-4">
             {centers.map((c) => (
-              <button key={c.id} type="button" onClick={() => chooseCenter(c)}
-                className={`text-left tracking-normal border p-5 hover:border-black transition-colors ${center?.id === c.id ? "border-black" : "border-gray-200"}`}>
-                <p className="text-lg">{c.name}</p>
-                {c.address && <p className="mt-2 text-[0.95rem] text-gray-600 leading-relaxed flex gap-2"><MapPin size={16} className="shrink-0 mt-0.5" />{c.address}</p>}
-              </button>
+              <div key={c.id}
+                className={`border hover:border-black transition-colors flex flex-col ${center?.id === c.id ? "border-black" : "border-gray-200"}`}>
+                <button type="button" onClick={() => chooseCenter(c)} className="text-left tracking-normal p-5 pb-3 flex-1">
+                  <p className="text-lg">{c.name}</p>
+                  {c.address && <p className="mt-2 text-[0.95rem] text-gray-600 leading-relaxed flex gap-2"><MapPin size={16} className="shrink-0 mt-0.5" />{c.address}</p>}
+                </button>
+                {(c.phone || c.map_url) && (
+                  <div className="px-5 pb-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-gray-600">
+                    {c.phone && <a href={`tel:${String(c.phone).replace(/\s/g, "")}`} className="inline-flex items-center gap-1.5 hover:text-black"><Phone size={14} />{c.phone}</a>}
+                    {c.map_url && <a href={c.map_url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-black">Get directions</a>}
+                  </div>
+                )}
+              </div>
             ))}
             {!centers.length && status && <p className="text-gray-600">No salons are taking online bookings right now. Please call the salon.</p>}
           </div>
