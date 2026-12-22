@@ -55,9 +55,12 @@ h1 {
 }
 
 /* Buttons and nav links read as small spaced capitals, like the editorial mockup */
-button,
-.btn {
-  letter-spacing: 0.08em;
+@layer base {
+  /* In the base layer so classes like tracking-normal on a button can override it */
+  button,
+  .btn {
+    letter-spacing: 0.08em;
+  }
 }
 
 .label-caps {
