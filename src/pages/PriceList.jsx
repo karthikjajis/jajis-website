@@ -10,7 +10,7 @@ export default function PriceList() {
       <section className="bg-black text-white">
         <div className={`${wrap} py-16 md:py-24 text-center flex flex-col items-center gap-5`}>
           <p className="text-[0.75rem] tracking-[0.2em] uppercase text-gray-300">Jaji's Innovation · Kollam</p>
-          <h1 className="text-[2rem] sm:text-5xl max-w-3xl">Salon price list</h1>
+          <h1 className="text-[2rem] sm:text-5xl max-w-3xl">Jaji's salon price list, Kollam</h1>
           <p className="text-gray-300 max-w-2xl">
             Starting prices for haircuts, colour, keratin, hair spa, facials, waxing, manicure, pedicure and bridal makeup at
             Jaji's Innovation, RP Mall, Kollam. Prices at our other salons are similar.
