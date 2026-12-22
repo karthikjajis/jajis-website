@@ -464,14 +464,17 @@ function Disclaimer({ className = "" }) {
     <div className={`border-l-2 border-black bg-gray-50 px-5 py-4 text-sm text-gray-700 leading-relaxed ${className}`} role="note">
       <p className="text-[0.7rem] tracking-[0.16em] uppercase text-black mb-2">Please note</p>
       <ul className="space-y-1.5 list-disc pl-4">
+        <li>Booked times are our best estimate. During busy hours, your service may start a little later than the booked time.</li>
         <li>
-          Appointment times may vary slightly depending on the availability of your stylist on the day. If your time needs
-          to change, the salon will contact you before your visit.
+          Stylist availability can change due to schedules, leave or unforeseen situations. If your chosen stylist is not
+          available, the salon will offer another stylist of the same skill or a different time.
         </li>
+        <li>Please arrive 10 minutes early. Late arrivals may be moved to the next available slot.</li>
         <li>
-          Prices shown are starting prices. The final amount may vary depending on the service category, stylist level,
-          hair length and type, and any products or add-ons used. The salon will confirm the price with you before your service.
+          Prices shown are starting prices. The final amount may vary depending on the service, stylist level, hair length
+          and type, and any products or add-ons used.
         </li>
+        <li>If your time needs to change, the salon will contact you before your visit.</li>
       </ul>
     </div>
   );
