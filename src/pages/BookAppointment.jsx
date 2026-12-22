@@ -296,6 +296,7 @@ export default function BookAppointment() {
                         className={`w-full text-left flex justify-between gap-4 py-4 px-2 hover:bg-gray-50 ${service?.id === s.id ? "bg-gray-50" : ""}`}>
                         <span>
                           <span className="block">{s.name}</span>
+                          {s.description ? <span className="block text-sm text-gray-500 mt-0.5">{s.description}</span> : null}
                           {s.duration ? <span className="text-sm text-gray-500 inline-flex items-center gap-1 mt-1"><Clock size={14} />{mins(s.duration)}</span> : null}
                         </span>
                         <span className="shrink-0 text-right">{s.price ? <><span className="text-xs text-gray-500">from </span>{inr(s.price)}</> : null}</span>
