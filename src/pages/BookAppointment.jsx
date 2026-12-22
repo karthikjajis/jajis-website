@@ -198,7 +198,7 @@ export default function BookAppointment() {
     } finally { setBusy(false); }
   }
 
-  const dates = useMemo(() => Array.from({ length: 14 }, (_, i) => addDays(todayIST(), i)), []);
+  const dates = useMemo(() => Array.from({ length: 7 }, (_, i) => addDays(todayIST(), i)), []);
   const slotGroups = useMemo(() => {
     const s = booking?.slots || [];
     return [
@@ -246,7 +246,7 @@ export default function BookAppointment() {
         <div className="text-center">
           <p className={eyebrow}>Jaji's salons</p>
           <h1 className="text-3xl md:text-5xl mt-3">Book an appointment</h1>
-          <p className="mt-4 text-gray-600">Choose your salon, service and a time that suits you. Pay at the salon. Times and prices are confirmed by the salon.</p>
+          <p className="mt-4 text-gray-600">Choose your salon, service, stylist and a time in the next 7 days. Pay at the salon. Times and prices are confirmed by the salon.</p>
         </div>
 
         {status !== false && (
@@ -366,7 +366,7 @@ export default function BookAppointment() {
                 <input className={input} type="email" value={form.email} onChange={set("email")} autoComplete="email" />
               </Field>
               <Field label="Date *" error={errors.date} cls={label}>
-                <input className={input} type="date" value={form.date} min={todayIST()} max={addDays(todayIST(), 90)} onChange={set("date")} required />
+                <input className={input} type="date" value={form.date} min={todayIST()} max={addDays(todayIST(), 6)} onChange={set("date")} required />
               </Field>
             </div>
             {codeSent && (
