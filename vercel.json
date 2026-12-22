@@ -15,6 +15,17 @@
       "permanent": false
     },
     {
+      "source": "/rpmall",
+      "has": [
+        {
+          "type": "host",
+          "value": "book.jajisinnovation.com"
+        }
+      ],
+      "destination": "https://www.jajisinnovation.com/book?salon=2aafbfba-1e55-42bd-8c9b-4407b2b2595c&utm_source=book-link",
+      "permanent": false
+    },
+    {
       "source": "/rp-mall",
       "has": [
         {
@@ -119,6 +130,11 @@
     {
       "source": "/b/polayathodu",
       "destination": "/book?salon=d7373576-5519-4cb4-a344-8616e6dcbae2&utm_source=link",
+      "permanent": false
+    },
+    {
+      "source": "/b/rpmall",
+      "destination": "/book?salon=2aafbfba-1e55-42bd-8c9b-4407b2b2595c&utm_source=link",
       "permanent": false
     },
     {
