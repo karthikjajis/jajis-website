@@ -46,6 +46,8 @@ export default function BookAppointment() {
   const [service, setService] = useState(null);
   const [q, setQ] = useState("");
   const [form, setForm] = useState({ first_name: "", last_name: "", phone: "", email: "", therapist_gender: 0, date: todayIST() });
+  const [stylists, setStylists] = useState(null); // null = loading
+  const [stylist, setStylist] = useState("any"); // "any" | "g1" (male) | "g2" (female) | a stylist id
   const [errors, setErrors] = useState({});
   const [booking, setBooking] = useState(null); // {ref, date, slots, next_available_day}
   const [slot, setSlot] = useState("");
@@ -79,6 +81,19 @@ export default function BookAppointment() {
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  function chooseService(s) {
+    setService(s);
+    setStep(2);
+    setError("");
+    setStylist("any");
+    setStylists(null);
+    API.get(`/booking/centers/${center.id}/services/${s.id}/stylists/`)
+      .then((r) => setStylists(r.data.stylists || []))
+      .catch(() => setStylists([]));
+  }
+  const stylistName = stylist === "g1" ? "Any male stylist" : stylist === "g2" ? "Any female stylist"
+    : (stylists || []).find((t) => t.id === stylist)?.name || "Any stylist";
 
   function chooseCenter(c) {
     setCenter(c);
@@ -139,7 +154,9 @@ export default function BookAppointment() {
         const verified = await sendCode();
         if (!verified) return; // show the code box; the customer types the code and presses the button again
       }
-      const r = await API.post("/booking/start/", { ...form, phone: digits, code, center_id: center.id, service_id: service.id }, { timeout: 45000 });
+      const who = stylist === "g1" ? { therapist_gender: 1 } : stylist === "g2" ? { therapist_gender: 2 }
+        : stylist !== "any" ? { therapist_gender: 0, therapist_id: stylist } : { therapist_gender: 0 };
+      const r = await API.post("/booking/start/", { ...form, ...who, phone: digits, code, center_id: center.id, service_id: service.id }, { timeout: 45000 });
       setBooking(r.data);
       setSlot("");
       setStep(3);
@@ -205,6 +222,7 @@ export default function BookAppointment() {
           <div className="mt-10 border border-gray-200 text-left divide-y divide-gray-200">
             <Row k="Salon" v={done.center} />
             <Row k="Service" v={[done.service, mins(done.duration)].filter(Boolean).join(" · ")} />
+            {done.stylist ? <Row k="Stylist" v={done.stylist} /> : null}
             <Row k="Date" v={longDate(done.date)} />
             <Row k="Time" v={done.slot_time ? timeLabel(done.slot_time) : ""} />
             {done.price ? <Row k="Price" v={`From ${inr(done.price)} (pay at the salon)`} /> : null}
@@ -292,7 +310,7 @@ export default function BookAppointment() {
                 <ul className="mt-3 divide-y divide-gray-200 border-y border-gray-200">
                   {list.map((s) => (
                     <li key={s.id}>
-                      <button type="button" onClick={() => { setService(s); setStep(2); setError(""); }}
+                      <button type="button" onClick={() => chooseService(s)}
                         className={`w-full text-left flex justify-between gap-4 py-4 px-2 hover:bg-gray-50 ${service?.id === s.id ? "bg-gray-50" : ""}`}>
                         <span>
                           <span className="block">{s.name}</span>
@@ -313,6 +331,24 @@ export default function BookAppointment() {
         {step === 2 && service && (
           <form onSubmit={findTimes} className="mt-10" noValidate>
             <Back onClick={() => setStep(1)}>{service.name}{service.price ? ` · ${inr(service.price)}` : ""} at {center.name}</Back>
+            <div className="mt-6">
+              <span className={label}>Choose your stylist</span>
+              {stylists === null
+                ? <div className="mt-2 flex gap-2 animate-pulse">{[1, 2, 3].map((i) => <div key={i} className="h-11 w-32 bg-gray-100" />)}</div>
+                : (
+                  <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label="Choose your stylist">
+                    {[["any", "Any stylist"], ["g2", "Any female stylist"], ["g1", "Any male stylist"], ...stylists.map((t) => [t.id, t.name])].map(([v, l]) => (
+                      <button key={v} type="button" role="radio" aria-checked={stylist === v} onClick={() => setStylist(v)}
+                        className={`px-4 py-2.5 border text-sm ${stylist === v ? "bg-black text-white border-black" : "border-gray-300 hover:border-black"}`}>
+                        {l}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              {stylists && stylist !== "any" && !stylist.startsWith("g") && (
+                <p className="mt-2 text-xs text-gray-500">You'll only see times when {stylistName} is free.</p>
+              )}
+            </div>
             <div className="mt-6 grid sm:grid-cols-2 gap-5">
               <Field label="First name *" error={errors.first_name} cls={label}>
                 <input className={input} value={form.first_name} onChange={set("first_name")} autoComplete="given-name" required />
@@ -328,13 +364,6 @@ export default function BookAppointment() {
               </Field>
               <Field label="Email (optional)" error={errors.email} cls={label}>
                 <input className={input} type="email" value={form.email} onChange={set("email")} autoComplete="email" />
-              </Field>
-              <Field label="Preferred stylist" cls={label}>
-                <select className={input} value={form.therapist_gender} onChange={(e) => setForm((f) => ({ ...f, therapist_gender: Number(e.target.value) }))}>
-                  <option value={0}>No preference</option>
-                  <option value={2}>Female stylist</option>
-                  <option value={1}>Male stylist</option>
-                </select>
               </Field>
               <Field label="Date *" error={errors.date} cls={label}>
                 <input className={input} type="date" value={form.date} min={todayIST()} max={addDays(todayIST(), 90)} onChange={set("date")} required />
@@ -412,6 +441,7 @@ export default function BookAppointment() {
                 <div className="mt-6 border border-gray-200 divide-y divide-gray-200">
                   <Row k="Salon" v={center.name} />
                   <Row k="Service" v={[service.name, mins(service.duration)].filter(Boolean).join(" · ")} />
+                  <Row k="Stylist" v={stylistName} />
                   <Row k="When" v={slot ? `${dayLabel(booking.date)}, ${timeLabel(slot)}` : "Choose a time"} />
                   {service.price ? <Row k="Price" v={`From ${inr(service.price)} · pay at the salon`} /> : null}
                 </div>
