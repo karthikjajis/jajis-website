@@ -45,7 +45,7 @@ export default function BookAppointment() {
   const [services, setServices] = useState(null);
   const [service, setService] = useState(null);
   const [q, setQ] = useState("");
-  const [form, setForm] = useState({ first_name: "", last_name: "", phone: "", email: "", therapist_gender: 0, date: todayIST() });
+  const [form, setForm] = useState({ first_name: "", last_name: "", phone: "", email: "", guest_gender: "", therapist_gender: 0, date: todayIST() });
   const [stylists, setStylists] = useState(null); // null = loading
   const [stylist, setStylist] = useState("any"); // "any" | "g1" (male) | "g2" (female) | a stylist id
   const [errors, setErrors] = useState({});
@@ -143,6 +143,7 @@ export default function BookAppointment() {
     setError("");
     const errs = {};
     if (!form.first_name.trim()) errs.first_name = "Please enter your name.";
+    if (!form.guest_gender) errs.guest_gender = "Please choose one.";
     const digits = phoneDigits;
     if (!/^[6-9]\d{9}$/.test(digits)) errs.phone = "Please enter a valid 10-digit mobile number.";
     if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errs.email = "Please enter a valid email.";
@@ -363,6 +364,14 @@ export default function BookAppointment() {
               </Field>
               <Field label="Last name" error={errors.last_name} cls={label}>
                 <input className={input} value={form.last_name} onChange={set("last_name")} autoComplete="family-name" />
+              </Field>
+              <Field label="You are *" error={errors.guest_gender} cls={label}>
+                <div className="flex gap-3">
+                  {[["female", "Female"], ["male", "Male"]].map(([v, t]) => (
+                    <button key={v} type="button" onClick={() => setForm((f) => ({ ...f, guest_gender: v }))} aria-pressed={form.guest_gender === v}
+                      className={`flex-1 border px-4 py-3 tracking-wide ${form.guest_gender === v ? "bg-black text-white border-black" : "border-gray-300 hover:border-black"}`}>{t}</button>
+                  ))}
+                </div>
               </Field>
               <Field label="Mobile number *" error={errors.phone} cls={label}>
                 <div className="flex">
