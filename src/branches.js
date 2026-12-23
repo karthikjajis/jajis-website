@@ -19,6 +19,8 @@ export const BRANCHES = {
     image: "saloon-7",
     intro:
       "Our Karunagappally salon is one of Jaji's busiest, trusted by more than 2,900 Google reviewers. It is a full unisex salon and beauty parlour on the 2nd floor of KC Center, right by the KSRTC bus stand — haircuts, colour, keratin and smoothening, hair spa, facials, threading, waxing, manicure, pedicure, massage and complete bride and groom makeovers.",
+    spa:
+      "Looking for a spa in Karunagappally? Jaji's Karunagappally offers hair spa (nourishing, repair, moisture and anti-dandruff), head, back and foot massage, and spa manicure and pedicure — for women and men, in the same salon by the KSRTC bus stand. Hair spa starts from ₹500. We do not offer full-body massage.",
     areas: ["Karunagappally town", "Oachira", "Clappana", "Thodiyoor", "Kulasekharapuram", "Thazhava", "Puthiyakavu", "Alappad", "Vavvakavu", "Pavumba", "Chavara", "Kallelibhagom"],
   },
   "/polayathodu": {
@@ -107,6 +109,9 @@ export const mapsUrl = (b) =>
 /** Questions per branch — shown on the page and marked up as FAQPage for Google. */
 export function branchFaq(b) {
   const short = b.place.replace(", Kollam", "");
+  const spa = b.spa
+    ? [[`Is there a spa at Jaji's ${short}?`, `Yes. ${b.spa.replace(/^Looking for a spa in [^?]+\? /, "")} Call ${b.phone} or book online.`]]
+    : [];
   return [
     [
       `Which is a good salon and beauty parlour in ${short}?`,
@@ -121,6 +126,7 @@ export function branchFaq(b) {
     [`Is Jaji's ${short} a unisex salon?`, "Yes. It is a unisex family salon for women, men and children — ladies' beauty parlour services, gents' grooming and kids' haircuts."],
     [`Do you do bridal makeup in ${short}?`, `Yes. Jaji's ${short} offers bridal, engagement and reception makeup, hairstyling, saree draping and pre-wedding skin and hair care. Call ${b.phone} to plan your look and trial.`],
     [`How much does a haircut or facial cost at Jaji's ${short}?`, "Haircuts start from ₹200, hair spa from ₹500, facials from ₹999 and keratin from ₹4,500. See the full salon price list on our website; prices can vary slightly by branch."],
+    ...spa,
     [`Can I book an appointment online?`, `Yes. Choose ${short} at jajisinnovation.com/book, pick your service and a free time, and pay at the salon. You can also call ${b.phone} or walk in.`],
   ];
 }

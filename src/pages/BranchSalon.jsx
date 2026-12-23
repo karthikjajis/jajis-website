@@ -102,6 +102,12 @@ export default function BranchSalon() {
               </div>
             ))}
           </div>
+          {b.spa && (
+            <div className="mt-10 bg-white border border-gray-200 p-6 md:p-8 max-w-3xl mx-auto text-center">
+              <h3 className="text-2xl">Spa in {short}</h3>
+              <p className="mt-3 text-gray-700 leading-relaxed">{b.spa}</p>
+            </div>
+          )}
           <p className="mt-8 text-center flex flex-col sm:flex-row gap-3 justify-center">
             <Link to={book} className={btn.solid}>Book online</Link>
             <Link to="/price-list" className={btn.outline}>See prices</Link>
