@@ -127,7 +127,7 @@ export default function TrivandrumSalon() {
         <div>
           <h2 className="text-2xl md:text-3xl">Near you in Thiruvananthapuram</h2>
           <p className="mt-4 text-gray-700 leading-relaxed">
-            Guests come to our Vazhuthacaud salon from {AREAS.slice(0, -1).join(", ")} and {AREAS.at(-1)}. We're opposite Trivandrum
+            Jaji's Vazhuthacaud is our salon in Thiruvananthapuram (Trivandrum, TVM). Guests come here from {AREAS.slice(0, -1).join(", ")} and {AREAS.at(-1)}. We're opposite Trivandrum
             Club on C.V. Raman Pillai Road.
           </p>
         </div>
