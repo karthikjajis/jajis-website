@@ -61,11 +61,17 @@ const BRANCH_URL = {
   "vazhuthacaud-trivandrum": "/trivandrum",
 };
 
+// Other names a salon goes by (e.g. its Google Maps listing name).
+const SALON_ALT = {
+  "polayathodu-kollam": ["Jaji's Innovation Unisex Beauty Salon & Bridal / Groom Makeover Studio, Polayathodu", "Jaji's Express Polayathodu", "Jaji's Polayathodu"],
+};
+
 export const SALON_LD = SALONS.map(([slug, name, street, city, pin, phone, lat, lng, opens, closes]) => ({
   "@context": "https://schema.org",
   "@type": ["HairSalon", "BeautySalon"],
   "@id": `${SITE}/salons#${slug}`,
   name,
+  ...(SALON_ALT[slug] && { alternateName: SALON_ALT[slug] }),
   url: `${SITE}${BRANCH_URL[slug]}`,
   image: LOGO,
   telephone: phone,

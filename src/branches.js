@@ -28,6 +28,8 @@ export const BRANCHES = {
     place: "Polayathodu, Kollam",
     name: "Jaji's Express Family Salon & Bride/Groom Lounge – Polayathodu",
     tag: "Family salon · Beauty parlour · Bride & groom lounge",
+    // The name of this salon's main Google listing — people search it word for word.
+    aka: "Jaji's Innovation Unisex Beauty Salon & Bridal / Groom Makeover Studio, Polayathodu",
     h1: "Salon & beauty parlour in Polayathodu, Kollam",
     address: "1st Floor, Narayaneeyam, Near KFC, Polayathodu, Kollam, Kerala 691021",
     landmark: "on the 1st floor of Narayaneeyam, near KFC",
@@ -119,7 +121,7 @@ export function branchFaq(b) {
     ],
     [
       `What are the reviews like for Jaji's ${short}?`,
-      `Jaji's ${short} is rated ${b.rating} out of 5 on Google from ${b.reviews} reviews (December 2026). To read what guests say, use the "Read Google reviews" link on this page — it opens the salon's own Google Maps listing.`,
+      `Jaji's ${short}${b.aka ? ` (on Google: ${b.aka})` : ""} is rated ${b.rating} out of 5 on Google from ${b.reviews} reviews (December 2026). To read what guests say, use the "Read Google reviews" link on this page — it opens the salon's own Google Maps listing.`,
     ],
     [`Where is Jaji's salon in ${short}?`, `${b.address}. Call ${b.phone}.`],
     [`What are the opening hours of Jaji's ${short}?`, `${b.hours.replace("Open every day, ", "Open every day from ").replace("–", "to")}, including Sundays.`],
