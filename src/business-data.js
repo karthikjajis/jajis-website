@@ -63,6 +63,8 @@ const BRANCH_URL = {
 
 // Other names a salon goes by (e.g. its Google Maps listing name).
 const SALON_ALT = {
+  "rp-mall-kollam": ["Jaji's Innovation Unisex Beauty Salon / Bride and Groom Makeover Studio, Kollam", "Jaji's RP Mall", "Jaji's RP Mall Kollam"],
+  karunagappally: ["Jaji's Innovation Unisex Beauty Salon, Karunagappally", "Jaji's Karunagappally"],
   "polayathodu-kollam": ["Jaji's Innovation Unisex Beauty Salon & Bridal / Groom Makeover Studio, Polayathodu", "Jaji's Express Polayathodu", "Jaji's Polayathodu"],
 };
 

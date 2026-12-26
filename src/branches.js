@@ -7,6 +7,7 @@ export const BRANCHES = {
     place: "Karunagappally",
     name: "Jaji's Innovation Unisex Beauty Salon – Karunagappally",
     tag: "Unisex beauty salon · Beauty parlour · Bridal makeup",
+    aka: "Jaji's Innovation Unisex Beauty Salon, Karunagappally",
     h1: "Salon & beauty parlour in Karunagappally",
     address: "2nd Floor, KC Center, Opp. Boys Higher Secondary School, Near KSRTC Bus Stand, Karunagappally, Kollam, Kerala 690518",
     landmark: "opposite the Boys Higher Secondary School, near the KSRTC bus stand",
@@ -49,6 +50,8 @@ export const BRANCHES = {
     place: "RP Mall, Kollam",
     name: "Jaji's Innovation Unisex Beauty Salon & Bride/Groom Makeover Studio – RP Mall",
     tag: "Unisex salon · Beauty parlour · Bride & groom makeover studio",
+    // The name of this salon's main Google listing — people search it word for word.
+    aka: "Jaji's Innovation Unisex Beauty Salon / Bride and Groom Makeover Studio, RP Mall Kollam",
     h1: "Jaji's salon at RP Mall, Kollam",
     address: "4th Floor, RP Mall, Taluk Kachery, Kollam, Kerala 691001",
     landmark: "on the 4th floor of RP Mall, Taluk Kachery, next to Jaji's Signature Skin & Hair Clinic",
