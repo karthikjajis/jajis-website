@@ -61,7 +61,7 @@ export default function KollamSalons() {
       <section className="relative h-[70vh] min-h-[480px] max-h-[760px] bg-black">
         <img src={heroImg} alt="Inside Jaji's salon at RP Mall, Kollam" fetchpriority="high" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-end text-center text-white px-6 pb-14 md:pb-20 gap-5">
-          <p className="text-[0.75rem] tracking-[0.2em] uppercase text-gray-200">Kollam's family salon since 2002</p>
+          <p className="text-[0.75rem] tracking-[0.2em] uppercase text-gray-200">Jaji's Kollam · family salon since 2002</p>
           <h1 className="text-[2rem] sm:text-5xl lg:text-6xl max-w-4xl">Best salon &amp; beauty parlour in Kollam</h1>
           <p className="text-base md:text-lg max-w-2xl">
             <FaStar className="inline -mt-1 mr-1" aria-hidden="true" />4.6 on Google from {totalReviews.toLocaleString("en-IN")}+ reviews
