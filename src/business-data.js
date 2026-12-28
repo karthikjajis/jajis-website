@@ -324,6 +324,14 @@ export const TRIVANDRUM_FAQ = [
     "Yes. Our Vazhuthacaud studio offers bridal, engagement and reception makeup, hairstyling, saree draping and pre-wedding skin and hair care. Call the salon to plan your look and trial.",
   ],
   [
+    "Where can I get hair colour done in Trivandrum?",
+    "At Jaji's Vazhuthacaud, opposite Trivandrum Club. Our stylists do global hair colour, root touch-ups and grey coverage, highlights and balayage, and hair and beard colour for men. The price depends on your hair length and the colour you choose — call +91 92072 09207 for a quote, or see starting prices on our price list.",
+  ],
+  [
+    "Is Jaji's Vazhuthacaud a good hair salon in Trivandrum?",
+    "It is a full hair salon as well as a beauty parlour: haircuts for women, men and kids, styling, hair colour, keratin, smoothening, botox, nanoplastia and hair spa. It is rated 4.7 on Google by more than 2,900 guests.",
+  ],
+  [
     "What are the salon's opening hours?",
     "Jaji's Vazhuthacaud is open every day from 10 AM to 9 PM.",
   ],

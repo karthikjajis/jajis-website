@@ -21,8 +21,8 @@ const SALON = {
 };
 
 const SERVICES = [
-  ["Haircuts & styling", "Precision cuts for women, men and kids, blow-dries, ironing, party styling and updos."],
-  ["Hair colour", "Global colour, highlights, balayage and grey coverage with professional brands."],
+  ["Haircuts & hair styling", "A full hair salon in Trivandrum: precision cuts for women, men and kids, blow-dries, ironing, party styling and updos."],
+  ["Hair colour in Trivandrum", "Global colour, root touch-ups and grey coverage, highlights and balayage for women, plus hair and beard colour for men — done with professional salon colour."],
   ["Keratin, smoothening & hair spa", "Keratin, smoothening, straightening, botox, nanoplastia, Olaplex and hair spa rituals."],
   ["Facials & skin", "Clean-ups, de-tan, glow, Korean glass skin and Jaji's Signature Tanclear facials."],
   ["Bridal & groom makeover", "Bridal, engagement and reception makeup, saree draping and hairstyling for brides and grooms."],
