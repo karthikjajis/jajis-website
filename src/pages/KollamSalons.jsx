@@ -129,8 +129,9 @@ export default function KollamSalons() {
 
       {/* Services */}
       <section className={`${wrap} py-16 md:py-20`}>
-        <p className={`${eyebrow} text-center`}>Salon &amp; beauty parlour services in Kollam</p>
+        <p className={`${eyebrow} text-center`}>Hair salon, beauty parlour &amp; spa services in Kollam</p>
         <h2 className="text-3xl md:text-4xl text-center mt-3">Everything for hair, skin and your big day</h2>
+        <p className="mt-4 text-center text-gray-700 max-w-2xl mx-auto">Looking for a hair salon in Kollam? Both our Kollam salons have senior stylists for ladies' and gents' haircuts, kids' cuts, colour, keratin, smoothening and hair spa.</p>
         <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-gray-200 border border-gray-200">
           {SERVICES.map(([t, d]) => (
             <div key={t} className="bg-white p-6">

@@ -42,7 +42,7 @@ export const BRANCHES = {
     book: "d7373576-5519-4cb4-a344-8616e6dcbae2",
     image: "saloon-3",
     intro:
-      "Jaji's Express at Polayathodu is our family salon on the main road near KFC — quick, friendly and open from 9 in the morning. Haircuts for women, men and kids, colour, keratin, hair spa, facials, threading, waxing, manicure and pedicure, plus a bride and groom lounge for wedding makeovers. Jaji's Designing & Stitching Studio and Jaji's Academy are in the same building.",
+      "Jaji's Express at Polayathodu (often spelt Polayathode) is our family salon on the main road near KFC — quick, friendly and open from 9 in the morning. Haircuts for women, men and kids, colour, keratin, hair spa, facials, threading, waxing, manicure and pedicure, plus a bride and groom lounge for wedding makeovers. Jaji's Designing & Stitching Studio and Jaji's Academy are in the same building.",
     areas: ["Polayathodu", "Kollam town", "Kadappakada", "Pallimukku", "Eravipuram", "Kilikolloor", "Ayathil", "Mundakkal", "Thattamala", "Kottiyam", "Asramam", "Kappalandimukku"],
   },
   "/rp-mall-kollam": {

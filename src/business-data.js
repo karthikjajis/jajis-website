@@ -269,6 +269,10 @@ export const KOLLAM_FAQ = [
     "Jaji's Innovation is on the 4th floor of RP Mall, Taluk Kachery, Kollam, and Jaji's Express Family Salon is on the 1st floor of Narayaneeyam, near KFC, Polayathodu. We also have salons at Karunagappally, Sasthamcotta and Paravur.",
   ],
   [
+    "Which is a good hair salon in Kollam for ladies and gents?",
+    "Jaji's Innovation at RP Mall and Jaji's Express at Polayathodu are unisex hair salons with stylists for women, men and kids: haircuts and styling, global colour, highlights and balayage, keratin, smoothening, hair botox and hair spa. Both are rated 4.6 on Google and open every day.",
+  ],
+  [
     "Is Jaji's a unisex salon?",
     "Yes. Jaji's salons in Kollam are unisex family salons for women, men and children, with bride and groom makeover studios.",
   ],
