@@ -64,6 +64,9 @@ export const BRANCHES = {
     image: "saloon-4",
     intro:
       "Our flagship salon at RP Mall is Jaji's most-reviewed salon, with more than 6,200 Google reviews. It is a unisex salon, beauty parlour, kids' salon (Jaji's Junior) and bride and groom makeover studio in one — with parking in the mall and Jaji's Signature Skin & Hair Clinic on the same floor for doctor-led skin and hair treatments.",
+    spaTitle: "Spa at RP Mall, Kollam",
+    spa:
+      "Looking for a spa in Kollam? Jaji's RP Mall offers hair spa (nourishing, repair, moisture and anti-dandruff), head, back and foot massage, foot reflexology, spa manicure and pedicure, and body polishing — for women and men, on the 4th floor of RP Mall. Hair spa starts from ₹500. We do not offer full-body massage.",
     areas: ["Chinnakada", "Taluk Kachery", "Kollam Beach", "Asramam", "Andamukkam", "Cantonment", "Thevally", "Kadappakada", "Uliyakovil", "Kavanad", "Sakthikulangara", "Thangassery"],
   },
   "/sasthamcotta": {

@@ -105,7 +105,7 @@ export default function BranchSalon() {
           </div>
           {b.spa && (
             <div className="mt-10 bg-white border border-gray-200 p-6 md:p-8 max-w-3xl mx-auto text-center">
-              <h3 className="text-2xl">Spa in {short}</h3>
+              <h3 className="text-2xl">{b.spaTitle || `Spa in ${short}`}</h3>
               <p className="mt-3 text-gray-700 leading-relaxed">{b.spa}</p>
             </div>
           )}
