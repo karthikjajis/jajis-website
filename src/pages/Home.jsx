@@ -202,7 +202,7 @@ export default function Home() {
 
       {/* ---------- Intro ---------- */}
       <section className="max-w-3xl mx-auto px-6 pb-16 text-center">
-        <h2 className="text-xl md:text-2xl">Kerala’s family salon since 2002</h2>
+        <h2 className="text-xl md:text-2xl">Salons &amp; beauty parlours in Kollam and Trivandrum since 2002</h2>
         <p className="mt-4 text-gray-700 leading-relaxed">
           Jaji’s Innovation runs unisex beauty salons and bridal makeup studios in Kollam, Karunagappally, Sasthamcotta,
           Paravur and Thiruvananthapuram — along with Jaji’s Academy, the Q Café &amp; Event Hall and Food Court in

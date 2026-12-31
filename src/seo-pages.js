@@ -1,6 +1,6 @@
 // Page titles and descriptions — used in the browser (Seo component) and by the build-time pre-renderer.
 export const PAGE_SEO = {
-  "/": {},
+  "/": { description: "Jaji's Innovation: unisex salons & beauty parlours in Kollam (RP Mall, Polayathodu), Trivandrum (Vazhuthacaud), Karunagappally, Sasthamcotta & Paravur. Haircuts, hair colour, keratin, spa, facials & bridal makeup. 4.6★ from 15,000+ Google reviews. Book online." },
   "/products": { title: "Shop hair & skin care online", description: "Shop Jaji's Research hair and skin care and professional salon brands online — shampoos, serums, sunscreen, face wash and more, delivered across India." },
   "/kollam": { title: "Jaji's Kollam – Best Salon & Beauty Parlour since 2002", description: "Jaji's Kollam: two family salons at RP Mall and Polayathodu, rated 4.6★ on Google by 8,900+ guests. Haircuts, colour, keratin, facials, threading, spa and bridal makeup. Open every day. Book online." },
   "/trivandrum": { title: "Jaji's Vazhuthacaud – Salon & Beauty Parlour in Trivandrum", description: "Jaji's Vazhuthacaud, Trivandrum: unisex salon, beauty parlour and bridal makeup studio opposite Trivandrum Club, rated 4.7★ by 2,900+ Google reviewers. Open daily 10–9. Haircuts, colour, keratin, hair spa, facials and bridal makeup. Book online." },
