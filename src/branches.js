@@ -52,7 +52,7 @@ export const BRANCHES = {
     tag: "Unisex salon · Beauty parlour · Bride & groom makeover studio",
     // The name of this salon's main Google listing — people search it word for word.
     aka: "Jaji's Innovation Unisex Beauty Salon / Bride and Groom Makeover Studio, RP Mall Kollam",
-    h1: "Jaji's salon at RP Mall, Kollam",
+    h1: "Jaji's RP Mall: salon & beauty parlour in Kollam",
     address: "4th Floor, RP Mall, Taluk Kachery, Kollam, Kerala 691001",
     landmark: "on the 4th floor of RP Mall, Taluk Kachery, next to Jaji's Signature Skin & Hair Clinic",
     hours: "Open every day, 10 AM – 9 PM",
