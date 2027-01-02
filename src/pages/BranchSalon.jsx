@@ -111,7 +111,7 @@ export default function BranchSalon() {
           )}
           <p className="mt-8 text-center flex flex-col sm:flex-row gap-3 justify-center">
             <Link to={book} className={btn.solid}>Book online</Link>
-            <Link to="/price-list" className={btn.outline}>See prices</Link>
+            <Link to="/price-list" className={btn.outline}>Jaji’s price list</Link>
             {SPA_PATHS.includes(path) && <Link to="/spa-kollam" className={btn.outline}>Spa in Kollam</Link>}
           </p>
         </div>

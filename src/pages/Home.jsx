@@ -305,6 +305,9 @@ export default function Home() {
           <p>
             <Link to="/spa-kollam" className="underline underline-offset-4">Spa in Kollam — hair spa, head &amp; foot massage, body polishing</Link>
           </p>
+          <p>
+            <Link to="/price-list" className="underline underline-offset-4">Jaji’s Kollam price list — haircut, hair spa, facial, keratin &amp; bridal makeup rates</Link>
+          </p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-700" aria-label="Jaji’s salons">
             <li><Link to="/rp-mall-kollam" className="underline underline-offset-4">Jaji’s RP Mall, Kollam</Link></li>
             <li><Link to="/polayathodu" className="underline underline-offset-4">Jaji’s Polayathodu</Link></li>
